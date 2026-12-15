@@ -50,6 +50,105 @@ const logDir = path.resolve(config.root, config.logDir);
 fs.mkdirSync(logDir, { recursive: true });
 const appLogPath = path.join(logDir, 'app.log');
 const usageLogPath = path.join(logDir, 'llm-usage.jsonl');
+const taskLogPath = path.join(logDir, 'lab8-tasks.jsonl');
+
+/* ---------------------------------------------------------------- 实验8：任务状态与取消
+ * 任务在服务端登记，状态转换只走这里（界面显示的状态来自服务端返回的 state，不自己编）。
+ *   processing → success（模型正常返回）
+ *   processing → degraded（模型不可用/超时，降级为规则摘录，仍给出可用结果）
+ *   processing → cancelled（客户端断开/用户取消，迟到结果丢弃）
+ *   processing → failed（检索或输入等错误，返回明确原因）
+ */
+const TASK_TRANSITIONS = {
+  processing: ['success', 'degraded', 'cancelled', 'failed'],
+  success: [], degraded: [], cancelled: [], failed: [],
+};
+const TASKS = new Map();
+const TASK_KEEP = 200;
+
+function newTaskId() {
+  return `T8-${new Date().toISOString().replace(/[-:.TZ]/g, '').slice(0, 14)}-${Math.random().toString(36).slice(2, 6)}`;
+}
+
+function taskLog(task, event, extra = {}) {
+  appendLine(taskLogPath, {
+    ts: new Date().toISOString(),
+    taskId: task.taskId,
+    event,
+    state: task.state,
+    question: task.question.slice(0, 60),
+    elapsedMs: Date.now() - task.startedAt,
+    ...extra,
+  });
+}
+
+function setTaskState(task, next, extra = {}) {
+  const allowed = TASK_TRANSITIONS[task.state] ?? [];
+  if (!allowed.includes(next)) {
+    taskLog(task, 'task.state_invalid', { from: task.state, to: next, ...extra });
+    return false;
+  }
+  const from = task.state;
+  task.state = next;
+  task.finishedAt = Date.now();
+  taskLog(task, 'task.state', { from, to: next, ...extra });
+  return true;
+}
+
+function rememberTask(task) {
+  TASKS.set(task.taskId, task);
+  if (TASKS.size > TASK_KEEP) {
+    const oldest = [...TASKS.values()].sort((a, b) => a.startedAt - b.startedAt)[0];
+    TASKS.delete(oldest.taskId);
+  }
+}
+
+function taskView(task) {
+  return {
+    taskId: task.taskId,
+    state: task.state,
+    question: task.question,
+    startedAt: new Date(task.startedAt).toISOString(),
+    finishedAt: task.finishedAt ? new Date(task.finishedAt).toISOString() : null,
+    elapsedMs: (task.finishedAt ?? Date.now()) - task.startedAt,
+    degraded: task.state === 'degraded',
+    degradeCode: task.degradeCode ?? null,
+    answer: task.answerPreview ?? null,
+  };
+}
+
+/** 降级：模型不可用时按规则从知识库摘录原文，明确标注"未经模型生成"，用户仍可继续 */
+function degradedAnswer(question, err) {
+  const code = err?.code ?? 'LLM_FAILED';
+  let snippets = [];
+  try {
+    const { retriever } = getRag();
+    const search = retriever.search(question, { topK: 4, threshold: 0.2 });
+    snippets = (search.relevant.length ? search.relevant : search.ranked).slice(0, 2).map((h) => ({
+      sourceId: h.sourceId,
+      chunkId: h.chunkId,
+      title: h.title,
+      section: h.section,
+      text: String(h.text).split(/(?<=[。！？；])/).find((s) => s.trim().length >= 12)?.trim() ?? String(h.text).slice(0, 60),
+    }));
+  } catch { /* 检索也不可用时只给提示 */ }
+  const body = snippets.length
+    ? snippets.map((s, i) => `· [S${i + 1}] ${s.text}`).join('\n')
+    : '· 知识库里也没有取到可用片段。';
+  return {
+    answer: `AI 服务暂时不可用（${code}），已切换为规则流程：下面是从知识库原样摘录的片段，未经模型生成，请核对后使用。\n${body}`,
+    citations: [],
+    sources: snippets.map((s, i) => ({ sourceId: `S${i + 1}`, chunkId: s.chunkId, title: s.title, section: s.section })),
+    insufficient: false,
+    followup: '可点"重试"再试一次，或直接到窗口看菜牌确认。',
+    validation: { ok: true, issues: [], answer: null, degraded: true },
+    engine: 'rule-fallback',
+    degraded: true,
+    degradeCode: code,
+    latencyMs: null,
+    tokens: { promptTokens: 0, completionTokens: 0, totalTokens: 0 },
+  };
+}
 
 function appendLine(file, obj) {
   try {
@@ -85,7 +184,8 @@ function readJsonBody(req, limitBytes = 512 * 1024) {
       size += c.length;
       if (size > limitBytes) {
         reject(Object.assign(new Error('请求体过大'), { code: 'PAYLOAD_TOO_LARGE' }));
-        req.destroy();
+        // 只停止读取并回错误，不 destroy socket，保证客户端能收到 413
+        req.pause();
         return;
       }
       chunks.push(c);
@@ -194,7 +294,7 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
     const url = new URL(req.url, `http://${req.headers.host ?? '127.0.0.1'}`);
     const { pathname } = url;
 
-    if (req.method === 'GET' || req.method === 'HEAD') {
+      if (req.method === 'GET' || req.method === 'HEAD') {
       if (pathname === '/api/health') {
         let kbStats = null;
         try {
@@ -213,6 +313,13 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
           uptimeMs: Date.now() - Date.parse(startedAt),
         });
       }
+      // 实验8：刷新后恢复任务状态（界面不自己猜，按服务端记录显示）
+      const taskMatch = /^\/api\/rag\/task\/([A-Za-z0-9-]+)$/.exec(pathname);
+      if (taskMatch) {
+        const task = TASKS.get(taskMatch[1]);
+        if (!task) return sendJson(res, 404, { error: { code: 'TASK_NOT_FOUND', message: '任务不存在或已过期（服务重启后最多保留最近 200 条）' } });
+        return sendJson(res, 200, taskView(task));
+      }
       if (serveStatic(req, res, pathname)) return;
       return sendJson(res, 404, { error: { code: 'NOT_FOUND', message: `未找到资源 ${pathname}` } });
     }
@@ -229,13 +336,70 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
     }
 
     if (req.method === 'POST' && pathname === '/api/rag') {
+      let task = null;
       try {
         const body = await readJsonBody(req, 16 * 1024);
         const question = String(body?.question ?? '').trim();
-        if (!question) return sendJson(res, 400, { error: { code: 'EMPTY_QUESTION', message: '问题不能为空' } });
+        const requestedId = String(body?.taskId ?? '').trim();
+        const taskId = requestedId || newTaskId();
+        if (!question) {
+          return sendJson(res, 400, { error: { code: 'EMPTY_QUESTION', message: '问题不能为空' }, taskId });
+        }
+        // 重复提交：同一个任务编号已在处理中 → 拒绝，避免同一任务被跑两遍
+        const existing = TASKS.get(taskId);
+        if (existing && existing.state === 'processing') {
+          return sendJson(res, 409, {
+            error: { code: 'TASK_IN_PROGRESS', message: `任务 ${taskId} 正在处理中，请等待或先取消` },
+            taskId,
+            state: existing.state,
+          });
+        }
+
+        task = { taskId, question, state: 'processing', startedAt: Date.now(), controller: new AbortController() };
+        rememberTask(task);
+        taskLog(task, 'task.created', { requestedId: requestedId || null });
+
+        // 客户端断开/用户取消：中止模型调用，并把任务记为 cancelled（结果不再返回）
+        res.on('close', () => {
+          if (task.state === 'processing') {
+            setTaskState(task, 'cancelled', { by: 'client_disconnect' });
+            task.controller.abort();
+          }
+        });
+
         const { rag } = getRag();
-        const resData = await rag.ask({ question, topK: Number(body?.topK ?? 4) || 4 });
+        const resData = await rag.ask({ question, topK: Number(body?.topK ?? 4) || 4, signal: task.controller.signal });
+        // 迟到结果：任务已被取消，结果丢弃，不写响应也不覆盖状态
+        if (task.state === 'cancelled' || res.writableEnded) {
+          taskLog(task, 'task.late_result_dropped', { answerChars: resData.answer.length });
+          return;
+        }
+        // 输出校验失败（实验9 第二轮）：不仅“空回答”，引用对不上、结论自相矛盾等未通过校验的结果
+        // 也不再判成功；rag 服务已自动修正过 1 次，这里拿到的仍是未通过的最终输出。
+        if (resData.validation && resData.validation.ok === false) {
+          task.answerPreview = null;
+          setTaskState(task, 'failed', { code: 'OUTPUT_INVALID' });
+          logEvent('warn', 'rag.output_invalid', {
+            taskId: task.taskId,
+            attempts: resData.validationAttempts ?? 1,
+            issues: (resData.validation.issues ?? []).slice(0, 4),
+          });
+          return sendJson(res, 200, {
+            taskId: task.taskId,
+            state: task.state,
+            error: {
+              code: 'OUTPUT_INVALID',
+              message: '模型输出未通过程序校验（引用、字段或结论自洽性），自动修正后仍不合规，本次结果未被采用',
+            },
+            validation: resData.validation,
+            validationAttempts: resData.validationAttempts ?? 1,
+            mode: config.llmMode,
+          });
+        }
+        task.answerPreview = resData.answer.slice(0, 120);
+        setTaskState(task, 'success', { citations: resData.citations.length, tokens: resData.tokens?.totalTokens ?? null });
         logEvent('info', 'rag.answer', {
+          taskId: task.taskId,
           questionChars: question.length,
           mode: config.llmMode,
           insufficient: resData.insufficient,
@@ -243,11 +407,28 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
           latencyMs: resData.latencyMs,
           tokens: resData.tokens?.totalTokens ?? null,
         });
-        return sendJson(res, 200, { mode: config.llmMode, model: resData.model ?? null, ...resData });
+        return sendJson(res, 200, { taskId: task.taskId, state: task.state, mode: config.llmMode, model: resData.model ?? null, ...resData });
       } catch (err) {
         const code = err.code ?? 'RAG_FAILED';
+        if (['PAYLOAD_TOO_LARGE', 'BAD_JSON'].includes(code)) {
+          return sendJson(res, code === 'PAYLOAD_TOO_LARGE' ? 413 : 400, { error: { code, message: err.message }, taskId: task?.taskId ?? null });
+        }
+        if (task && task.state === 'cancelled') {
+          taskLog(task, 'task.cancelled_after_error', { code });
+          return;
+        }
+        // 模型不可用/超时 → 降级为规则流程，仍给用户可用的结果（2.4）
+        const degradable = ['TIMEOUT', 'UPSTREAM_ERROR', 'NETWORK_ERROR', 'LLM_FAILED', 'RATE_LIMIT', 'ABORTED', 'UNAUTHORIZED'].includes(code);
+        if (task && degradable) {
+          task.degradeCode = code;
+          task.answerPreview = null;
+          setTaskState(task, 'degraded', { code });
+          logEvent('warn', 'rag.degraded', { taskId: task.taskId, code, message: String(err.message).slice(0, 200) });
+          return sendJson(res, 200, { taskId: task.taskId, state: task.state, degraded: true, degradeCode: code, mode: config.llmMode, ...degradedAnswer(task.question, err) });
+        }
+        if (task) setTaskState(task, 'failed', { code });
         logEvent('error', 'rag.failed', { code, message: String(err.message).slice(0, 300) });
-        return sendJson(res, code === 'UNAUTHORIZED' ? 502 : 500, { error: { code, message: err.message } });
+        return sendJson(res, code === 'UNAUTHORIZED' ? 502 : 500, { error: { code, message: err.message }, taskId: task?.taskId ?? null, state: task?.state ?? 'failed' });
       }
     }
 

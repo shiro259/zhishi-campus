@@ -2,7 +2,7 @@
   "name": "zhishi-campus",
   "version": "0.1.0",
   "private": true,
-  "description": "知食校园——校园食堂智能选餐助手（实验4 可运行版本 + 实验5 RAG 问答）",
+  "description": "知食校园——校园食堂智能选餐助手（实验4 可运行版本 + 实验5 RAG 问答 + 实验6 工具调用/Agent/Harness + 实验7 核心AI能力评测 + 实验8 集成与端到端测试）",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -17,6 +17,24 @@
     "lab5:llm": "node lab5/run-llm-basics.mjs",
     "lab5:prompt-ab": "node lab5/run-prompt-ab.mjs",
     "lab5:demo": "node lab5/run-rag-demo.mjs",
-    "lab5:compare": "node lab5/run-compare.mjs"
+    "lab5:compare": "node lab5/run-compare.mjs",
+    "agent": "node agent/cli.mjs",
+    "lab6:test": "node lab6/test-harness.mjs",
+    "lab6:direct": "node lab6/run-tool-direct.mjs",
+    "lab6:normal": "node lab6/run-normal.mjs",
+    "lab6:param-error": "node lab6/run-inject-param-error.mjs",
+    "lab6:tool-error": "node lab6/run-inject-tool-error.mjs",
+    "lab6:limits": "node lab6/run-limit.mjs",
+    "lab6:confirm": "node lab6/run-confirm.mjs",
+    "lab6:figs": "node lab6/build-fig6-data.mjs",
+    "lab7:eval": "node lab7/eval.mjs",
+    "lab7:table": "node lab7/compare-table.mjs",
+    "lab7:faults": "node lab7/run-faults.mjs",
+    "lab8:e2e": "node lab8/e2e.mjs",
+    "lab8:e2e:api": "node lab8/e2e.mjs --api",
+    "lab8:e2e:ui": "node lab8/e2e.mjs --ui",
+    "lab9:eval": "node lab9/eval.mjs --tag=baseline",
+    "lab9:test": "node --test lab9/validate.test.mjs lab9/retry.test.mjs",
+    "lab9:compare": "node lab9/compare.mjs"
   }
 }

@@ -10,10 +10,12 @@ export function createRecordService({ store, logger, menu }) {
     return store.read(NS.record, []).sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
   }
 
-  function record({ dishId, date, source = 'recommend', riskConfirmedAt = null }) {
+  function record({ dishId, dishName = null, date, source = 'recommend', riskConfirmedAt = null }) {
     const entry = {
       recordId: newId('r'),
       dishId,
+      // 实验8 缺陷修复：以前只存 dishId，记录页显示成 d_xxx 用户看不懂；菜名一并保存
+      dishName,
       date: date ?? toDateString(),
       source,
       riskConfirmedAt,
