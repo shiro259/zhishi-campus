@@ -1,0 +1,317 @@
+{
+  "name": "tool-error",
+  "taskId": "T6-tool-error-20261109-103512",
+  "status": "CHECK_FAILED",
+  "errorType": null,
+  "mode": "mock",
+  "model": "mock-tool-error",
+  "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+  "known": {
+    "budgetMax": 12,
+    "excludeIngredients": [
+      "花生",
+      "虾",
+      "蟹"
+    ],
+    "excludeTasteTags": [
+      "辣",
+      "微辣"
+    ],
+    "healthGoal": "减脂"
+  },
+  "steps": 2,
+  "elapsedMs": 12,
+  "usage": {
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  },
+  "events": [
+    {
+      "ts": "2026-11-09T02:35:12.787Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "run.start",
+      "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+      "known": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "maxSteps": 5,
+      "totalDeadlineMs": 15000,
+      "mode": "mock",
+      "model": "mock-tool-error",
+      "toolCount": 5
+    },
+    {
+      "ts": "2026-11-09T02:35:12.790Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "model.call",
+      "step": 1,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "stats_dishes"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-tool-error"
+    },
+    {
+      "ts": "2026-11-09T02:35:12.792Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "tool.result",
+      "step": 1,
+      "tool": "stats_dishes",
+      "ok": false,
+      "status": "ERROR",
+      "code": "TOOL_EXCEPTION",
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "message": "工具 stats_dishes 抛出异常：数据源连接失败（注入故障）",
+      "latencyMs": 1,
+      "resultSummary": null
+    },
+    {
+      "ts": "2026-11-09T02:35:12.792Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "model.call",
+      "step": 2,
+      "latencyMs": 0,
+      "contentChars": 62,
+      "toolCalls": [],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-tool-error"
+    },
+    {
+      "ts": "2026-11-09T02:35:12.795Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "check",
+      "ok": false,
+      "checks": [
+        {
+          "name": "最终回答非空",
+          "ok": true,
+          "detail": "62 字"
+        },
+        {
+          "name": "恰好点名 3 道菜单内菜品",
+          "ok": false,
+          "detail": "未提到任何菜单菜名"
+        },
+        {
+          "name": "不含被要求避开的辛辣口味",
+          "ok": true,
+          "detail": "未命中"
+        },
+        {
+          "name": "不含被要求避开的致敏配料",
+          "ok": true,
+          "detail": "未命中（忌口：花生、虾、蟹）"
+        },
+        {
+          "name": "3 道菜都在预算内且价格已知",
+          "ok": true,
+          "detail": "均 ≤ 12 元"
+        },
+        {
+          "name": "统计工具已执行",
+          "ok": false,
+          "detail": "没有成功的 stats_dishes 结果，无法核对统计数字"
+        },
+        {
+          "name": "候选集合来自工具",
+          "ok": false,
+          "detail": "查询/统计工具没有返回候选清单，无法核对"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-09T02:35:12.796Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "stop",
+      "reason": "CHECK_FAILED",
+      "step": 2,
+      "elapsedMs": 11,
+      "note": "最终回答未通过成功标准检查（且已用完修正次数）",
+      "checks": [
+        {
+          "name": "最终回答非空",
+          "ok": true,
+          "detail": "62 字"
+        },
+        {
+          "name": "恰好点名 3 道菜单内菜品",
+          "ok": false,
+          "detail": "未提到任何菜单菜名"
+        },
+        {
+          "name": "不含被要求避开的辛辣口味",
+          "ok": true,
+          "detail": "未命中"
+        },
+        {
+          "name": "不含被要求避开的致敏配料",
+          "ok": true,
+          "detail": "未命中（忌口：花生、虾、蟹）"
+        },
+        {
+          "name": "3 道菜都在预算内且价格已知",
+          "ok": true,
+          "detail": "均 ≤ 12 元"
+        },
+        {
+          "name": "统计工具已执行",
+          "ok": false,
+          "detail": "没有成功的 stats_dishes 结果，无法核对统计数字"
+        },
+        {
+          "name": "候选集合来自工具",
+          "ok": false,
+          "detail": "查询/统计工具没有返回候选清单，无法核对"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-09T02:35:12.797Z",
+      "taskId": "T6-tool-error-20261109-103512",
+      "event": "run.end",
+      "status": "CHECK_FAILED",
+      "steps": 2,
+      "elapsedMs": 12,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "finalText": "统计工具执行失败（数据源连接失败），本次无法给出候选数量与平均价格，也没有写入就餐记录。请稍后重试，或先向窗口确认今日菜牌。",
+      "confirmations": [],
+      "checks": [
+        {
+          "name": "最终回答非空",
+          "ok": true,
+          "detail": "62 字"
+        },
+        {
+          "name": "恰好点名 3 道菜单内菜品",
+          "ok": false,
+          "detail": "未提到任何菜单菜名"
+        },
+        {
+          "name": "不含被要求避开的辛辣口味",
+          "ok": true,
+          "detail": "未命中"
+        },
+        {
+          "name": "不含被要求避开的致敏配料",
+          "ok": true,
+          "detail": "未命中（忌口：花生、虾、蟹）"
+        },
+        {
+          "name": "3 道菜都在预算内且价格已知",
+          "ok": true,
+          "detail": "均 ≤ 12 元"
+        },
+        {
+          "name": "统计工具已执行",
+          "ok": false,
+          "detail": "没有成功的 stats_dishes 结果，无法核对统计数字"
+        },
+        {
+          "name": "候选集合来自工具",
+          "ok": false,
+          "detail": "查询/统计工具没有返回候选清单，无法核对"
+        }
+      ]
+    }
+  ],
+  "toolResults": [
+    {
+      "tool": "stats_dishes",
+      "ok": false,
+      "status": "ERROR",
+      "code": "TOOL_EXCEPTION",
+      "message": "工具 stats_dishes 抛出异常：数据源连接失败（注入故障）",
+      "latencyMs": 1,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "result": null
+    }
+  ],
+  "confirmations": [],
+  "checks": [
+    {
+      "name": "最终回答非空",
+      "ok": true,
+      "detail": "62 字"
+    },
+    {
+      "name": "恰好点名 3 道菜单内菜品",
+      "ok": false,
+      "detail": "未提到任何菜单菜名"
+    },
+    {
+      "name": "不含被要求避开的辛辣口味",
+      "ok": true,
+      "detail": "未命中"
+    },
+    {
+      "name": "不含被要求避开的致敏配料",
+      "ok": true,
+      "detail": "未命中（忌口：花生、虾、蟹）"
+    },
+    {
+      "name": "3 道菜都在预算内且价格已知",
+      "ok": true,
+      "detail": "均 ≤ 12 元"
+    },
+    {
+      "name": "统计工具已执行",
+      "ok": false,
+      "detail": "没有成功的 stats_dishes 结果，无法核对统计数字"
+    },
+    {
+      "name": "候选集合来自工具",
+      "ok": false,
+      "detail": "查询/统计工具没有返回候选清单，无法核对"
+    }
+  ],
+  "finalText": "统计工具执行失败（数据源连接失败），本次无法给出候选数量与平均价格，也没有写入就餐记录。请稍后重试，或先向窗口确认今日菜牌。"
+}

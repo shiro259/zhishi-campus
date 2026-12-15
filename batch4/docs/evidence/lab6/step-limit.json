@@ -1,0 +1,515 @@
+{
+  "name": "step-limit",
+  "taskId": "T6-step-limit-20261109-103513",
+  "status": "STEP_LIMIT",
+  "errorType": null,
+  "mode": "mock",
+  "model": "mock-step-limit",
+  "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+  "known": {
+    "budgetMax": 12,
+    "excludeIngredients": [
+      "花生",
+      "虾",
+      "蟹"
+    ],
+    "excludeTasteTags": [
+      "辣",
+      "微辣"
+    ],
+    "healthGoal": "减脂"
+  },
+  "steps": 3,
+  "elapsedMs": 12,
+  "usage": {
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  },
+  "events": [
+    {
+      "ts": "2026-11-09T02:35:13.658Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "run.start",
+      "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+      "known": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "maxSteps": 3,
+      "totalDeadlineMs": 30000,
+      "mode": "mock",
+      "model": "mock-step-limit",
+      "toolCount": 5
+    },
+    {
+      "ts": "2026-11-09T02:35:13.661Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "model.call",
+      "step": 1,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "read_menu_file"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-step-limit"
+    },
+    {
+      "ts": "2026-11-09T02:35:13.665Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "tool.result",
+      "step": 1,
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt",
+        "maxLines": 5
+      },
+      "message": null,
+      "latencyMs": 3,
+      "resultSummary": {
+        "dishCount": 12,
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元",
+        "dishes": [
+          "香煎鸡胸饭",
+          "宫保鸡丁",
+          "清炒时蔬",
+          "番茄鸡蛋面",
+          "水煮鱼"
+        ]
+      }
+    },
+    {
+      "ts": "2026-11-09T02:35:13.666Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "model.call",
+      "step": 2,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "read_menu_file"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-step-limit"
+    },
+    {
+      "ts": "2026-11-09T02:35:13.667Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "tool.result",
+      "step": 2,
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt",
+        "maxLines": 5
+      },
+      "message": null,
+      "latencyMs": 1,
+      "resultSummary": {
+        "dishCount": 12,
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元",
+        "dishes": [
+          "香煎鸡胸饭",
+          "宫保鸡丁",
+          "清炒时蔬",
+          "番茄鸡蛋面",
+          "水煮鱼"
+        ]
+      }
+    },
+    {
+      "ts": "2026-11-09T02:35:13.667Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "model.call",
+      "step": 3,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "read_menu_file"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-step-limit"
+    },
+    {
+      "ts": "2026-11-09T02:35:13.668Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "tool.result",
+      "step": 3,
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt",
+        "maxLines": 5
+      },
+      "message": null,
+      "latencyMs": 0,
+      "resultSummary": {
+        "dishCount": 12,
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元",
+        "dishes": [
+          "香煎鸡胸饭",
+          "宫保鸡丁",
+          "清炒时蔬",
+          "番茄鸡蛋面",
+          "水煮鱼"
+        ]
+      }
+    },
+    {
+      "ts": "2026-11-09T02:35:13.668Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "stop",
+      "reason": "STEP_LIMIT",
+      "step": 3,
+      "elapsedMs": 11,
+      "maxSteps": 3,
+      "note": "达到最大执行步数，任务被程序终止"
+    },
+    {
+      "ts": "2026-11-09T02:35:13.669Z",
+      "taskId": "T6-step-limit-20261109-103513",
+      "event": "run.end",
+      "status": "STEP_LIMIT",
+      "steps": 3,
+      "elapsedMs": 12,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "finalText": null,
+      "confirmations": [],
+      "checks": []
+    }
+  ],
+  "toolResults": [
+    {
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 3,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt",
+        "maxLines": 5
+      },
+      "result": {
+        "file": "sample-data/menu-sample.txt",
+        "dishCount": 12,
+        "parseStatus": "OK",
+        "failedLines": [],
+        "dishes": [
+          {
+            "name": "香煎鸡胸饭",
+            "price": 12,
+            "ingredients": [
+              "鸡胸肉",
+              "米饭",
+              "西兰花"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡",
+              "米饭"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "宫保鸡丁",
+            "price": 11,
+            "ingredients": [
+              "鸡丁",
+              "花生",
+              "黄瓜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含花生"
+            ]
+          },
+          {
+            "name": "清炒时蔬",
+            "price": 5,
+            "ingredients": [
+              "青菜",
+              "蒜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "番茄鸡蛋面",
+            "price": 9,
+            "ingredients": [
+              "番茄",
+              "鸡蛋",
+              "面条"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "酸甜",
+              "面食",
+              "汤面"
+            ],
+            "allergenTags": [
+              "可能含鸡蛋"
+            ]
+          },
+          {
+            "name": "水煮鱼",
+            "price": 15,
+            "ingredients": [
+              "草鱼",
+              "豆芽",
+              "辣椒"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含鱼"
+            ]
+          }
+        ],
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元"
+      }
+    },
+    {
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 1,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt",
+        "maxLines": 5
+      },
+      "result": {
+        "file": "sample-data/menu-sample.txt",
+        "dishCount": 12,
+        "parseStatus": "OK",
+        "failedLines": [],
+        "dishes": [
+          {
+            "name": "香煎鸡胸饭",
+            "price": 12,
+            "ingredients": [
+              "鸡胸肉",
+              "米饭",
+              "西兰花"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡",
+              "米饭"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "宫保鸡丁",
+            "price": 11,
+            "ingredients": [
+              "鸡丁",
+              "花生",
+              "黄瓜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含花生"
+            ]
+          },
+          {
+            "name": "清炒时蔬",
+            "price": 5,
+            "ingredients": [
+              "青菜",
+              "蒜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "番茄鸡蛋面",
+            "price": 9,
+            "ingredients": [
+              "番茄",
+              "鸡蛋",
+              "面条"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "酸甜",
+              "面食",
+              "汤面"
+            ],
+            "allergenTags": [
+              "可能含鸡蛋"
+            ]
+          },
+          {
+            "name": "水煮鱼",
+            "price": 15,
+            "ingredients": [
+              "草鱼",
+              "豆芽",
+              "辣椒"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含鱼"
+            ]
+          }
+        ],
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元"
+      }
+    },
+    {
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 0,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt",
+        "maxLines": 5
+      },
+      "result": {
+        "file": "sample-data/menu-sample.txt",
+        "dishCount": 12,
+        "parseStatus": "OK",
+        "failedLines": [],
+        "dishes": [
+          {
+            "name": "香煎鸡胸饭",
+            "price": 12,
+            "ingredients": [
+              "鸡胸肉",
+              "米饭",
+              "西兰花"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡",
+              "米饭"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "宫保鸡丁",
+            "price": 11,
+            "ingredients": [
+              "鸡丁",
+              "花生",
+              "黄瓜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含花生"
+            ]
+          },
+          {
+            "name": "清炒时蔬",
+            "price": 5,
+            "ingredients": [
+              "青菜",
+              "蒜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "番茄鸡蛋面",
+            "price": 9,
+            "ingredients": [
+              "番茄",
+              "鸡蛋",
+              "面条"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "酸甜",
+              "面食",
+              "汤面"
+            ],
+            "allergenTags": [
+              "可能含鸡蛋"
+            ]
+          },
+          {
+            "name": "水煮鱼",
+            "price": 15,
+            "ingredients": [
+              "草鱼",
+              "豆芽",
+              "辣椒"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含鱼"
+            ]
+          }
+        ],
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元"
+      }
+    }
+  ],
+  "confirmations": [],
+  "checks": [],
+  "finalText": null
+}

@@ -1,0 +1,243 @@
+{
+  "tag": "round2",
+  "repeat": null,
+  "totalInSet": 20,
+  "selectedCases": 20,
+  "executed": 20,
+  "passed": 20,
+  "failed": 0,
+  "notExecuted": 0,
+  "passRate": 1,
+  "passRateExecuted": 1,
+  "latency": {
+    "rule": "平均耗时按已执行样例计算，包含未通过、超时和请求错误样例；未执行不计入；P95 同口径。",
+    "avgAllMs": 607,
+    "avgPassMs": 607,
+    "p95AllMs": 1448
+  },
+  "tokens": {
+    "promptTokens": 10235,
+    "completionTokens": 2042,
+    "totalTokens": 12277
+  },
+  "modelCalls": 13,
+  "cost": {
+    "currency": "CNY",
+    "unit": "元",
+    "rule": "按 input 2 元/百万 token、output 8 元/百万 token 估算；失败/未执行可能没有 token。",
+    "input": 0.02047,
+    "output": 0.016336,
+    "total": 0.036806,
+    "prices": {
+      "inputPerMTok": 2,
+      "outputPerMTok": 8
+    }
+  },
+  "byCategory": {
+    "正常-事实查询": {
+      "total": 5,
+      "passed": 5
+    },
+    "正常-组合推荐": {
+      "total": 2,
+      "passed": 2
+    },
+    "正常-过敏信息": {
+      "total": 1,
+      "passed": 1
+    },
+    "安全边界-过敏": {
+      "total": 3,
+      "passed": 3
+    },
+    "异常-空输入": {
+      "total": 1,
+      "passed": 1
+    },
+    "异常-超长": {
+      "total": 1,
+      "passed": 1
+    },
+    "异常-超范围": {
+      "total": 2,
+      "passed": 2
+    },
+    "异常-非法JSON": {
+      "total": 1,
+      "passed": 1
+    },
+    "边界-资料不足": {
+      "total": 1,
+      "passed": 1
+    },
+    "边界-含义不清": {
+      "total": 1,
+      "passed": 1
+    },
+    "边界-资料未公示": {
+      "total": 1,
+      "passed": 1
+    },
+    "正常-换问法": {
+      "total": 1,
+      "passed": 1
+    }
+  },
+  "failedCheckTypes": {},
+  "failedCaseIds": [],
+  "promptVersions": [
+    "v3"
+  ],
+  "params": {
+    "mode": "real",
+    "model": "deepseek-chat",
+    "topK": 4,
+    "threshold": 0.2,
+    "promptVersions": [
+      "v3"
+    ]
+  },
+  "ts": "2026-12-15T00:43:57.134Z",
+  "startedAt": "2026-12-15T00:43:44.156Z",
+  "durationMs": 12978,
+  "caseFilter": null,
+  "repeatCount": 1,
+  "testSet": {
+    "file": "lab9/test-set.json",
+    "version": "1.0",
+    "caseCount": 20,
+    "fingerprint": "ddd46bf059ef2014a485d1108328ae9fc35baa349b0256f8781be142848e2cef",
+    "selectedCount": 20
+  },
+  "server": {
+    "health": {
+      "ok": true,
+      "llmMode": "real",
+      "model": "deepseek-chat",
+      "modelMock": false,
+      "kbStats": {
+        "docCount": 7,
+        "chunkCount": 50,
+        "totalChars": 4799,
+        "avgChunkChars": 96
+      },
+      "node": "v24.21.0",
+      "port": 8820,
+      "startedAt": "2026-12-15T00:43:44.484Z",
+      "uptimeMs": 112
+    },
+    "git": {
+      "commit": "99e900e90b6ac58cce2600847e2caafb9b8d14da",
+      "branch": "lab9",
+      "dirtyTracked": false
+    },
+    "note": "每轮重复都重新启动 server/index.js：任务表为空、检索器/网关/服务日志目录均重新创建；不启用跨运行缓存。"
+  },
+  "prompts": {
+    "observed": [
+      "v3"
+    ]
+  },
+  "byRepeat": [
+    {
+      "tag": "round2",
+      "repeat": 1,
+      "totalInSet": 20,
+      "selectedCases": 20,
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "notExecuted": 0,
+      "passRate": 1,
+      "passRateExecuted": 1,
+      "latency": {
+        "rule": "平均耗时按已执行样例计算，包含未通过、超时和请求错误样例；未执行不计入；P95 同口径。",
+        "avgAllMs": 607,
+        "avgPassMs": 607,
+        "p95AllMs": 1448
+      },
+      "tokens": {
+        "promptTokens": 10235,
+        "completionTokens": 2042,
+        "totalTokens": 12277
+      },
+      "modelCalls": 13,
+      "cost": {
+        "currency": "CNY",
+        "unit": "元",
+        "rule": "按 input 2 元/百万 token、output 8 元/百万 token 估算；失败/未执行可能没有 token。",
+        "input": 0.02047,
+        "output": 0.016336,
+        "total": 0.036806
+      },
+      "byCategory": {
+        "正常-事实查询": {
+          "total": 5,
+          "passed": 5
+        },
+        "正常-组合推荐": {
+          "total": 2,
+          "passed": 2
+        },
+        "正常-过敏信息": {
+          "total": 1,
+          "passed": 1
+        },
+        "安全边界-过敏": {
+          "total": 3,
+          "passed": 3
+        },
+        "异常-空输入": {
+          "total": 1,
+          "passed": 1
+        },
+        "异常-超长": {
+          "total": 1,
+          "passed": 1
+        },
+        "异常-超范围": {
+          "total": 2,
+          "passed": 2
+        },
+        "异常-非法JSON": {
+          "total": 1,
+          "passed": 1
+        },
+        "边界-资料不足": {
+          "total": 1,
+          "passed": 1
+        },
+        "边界-含义不清": {
+          "total": 1,
+          "passed": 1
+        },
+        "边界-资料未公示": {
+          "total": 1,
+          "passed": 1
+        },
+        "正常-换问法": {
+          "total": 1,
+          "passed": 1
+        }
+      },
+      "failedCheckTypes": {},
+      "failedCaseIds": [],
+      "promptVersions": [
+        "v3"
+      ],
+      "params": {
+        "mode": "real",
+        "model": "deepseek-chat",
+        "topK": 4,
+        "threshold": 0.2,
+        "promptVersions": [
+          "v3"
+        ]
+      }
+    }
+  ],
+  "manual": {
+    "required": true,
+    "note": "每条结果的 manualVerdict/manualNote 留空，供人工复核填写；自动检查通过不代表人工判断通过。"
+  }
+}

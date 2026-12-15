@@ -1,0 +1,22 @@
+{
+  "decisions": [
+    {
+      "decision": "approve",
+      "taskId": "T6-confirm-approve-20261109-103714",
+      "status": "OK",
+      "records": 1
+    },
+    {
+      "decision": "reject",
+      "taskId": "T6-confirm-reject-20261109-103714",
+      "status": "CONFIRM_DENIED",
+      "records": 0
+    },
+    {
+      "decision": "timeout",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "status": "CONFIRM_DENIED",
+      "records": 0
+    }
+  ]
+}

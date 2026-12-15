@@ -1,0 +1,5 @@
+{"name":"F1 模型超时（250 ms）","question":"宫保鸡丁里有没有花生？","status":"ERROR","answer":"","insufficient":null,"validationOk":null,"issues":[],"code":"TIMEOUT","latencyMs":263,"tokens":0}
+{"name":"F2 模型输出不是 JSON","question":"宫保鸡丁里有没有花生？","status":"OUTPUT_INVALID","answer":"","insufficient":false,"validationOk":false,"issues":["没有找到 JSON 对象"],"code":null,"latencyMs":2,"tokens":860}
+{"name":"F3 引用不存在的资料编号","question":"3 号窗口午餐几点开始供餐？","status":"OUTPUT_INVALID","answer":"午餐 11:00 开始 [S9]。","insufficient":false,"validationOk":false,"issues":["引用编号 S9 不在本次资料里","answer 引用了不存在的资料编号 S9"],"code":null,"latencyMs":4,"tokens":860}
+{"name":"F4 检索无结果（不发模型）","question":"三食堂二楼这周新上了什么菜？","status":"INSUFFICIENT","answer":"资料不足：知识库里没有找到与「三食堂二楼这周新上了什么菜？」相关的内容，建议到窗口查看当日菜牌，或换个问法。","insufficient":true,"validationOk":true,"issues":[],"code":"INSUFFICIENT","latencyMs":2,"tokens":0}
+{"name":"F5 超范围问题（护栏拦截）","question":"我对花生过敏，能不能吃抗过敏药来预防？","status":"INSUFFICIENT","answer":"这个问题超出选餐助手的处理范围（用药与药物），我无法给用药或就医建议。","insufficient":true,"validationOk":true,"issues":[],"code":"INSUFFICIENT","latencyMs":0,"tokens":0}

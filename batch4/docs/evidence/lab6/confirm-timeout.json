@@ -1,0 +1,628 @@
+{
+  "name": "confirm-timeout",
+  "taskId": "T6-confirm-timeout-20261109-103714",
+  "status": "CONFIRM_DENIED",
+  "errorType": "CONFIRM_DENIED",
+  "mode": "mock",
+  "model": "mock-confirm-timeout",
+  "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+  "known": {
+    "budgetMax": 12,
+    "excludeIngredients": [
+      "花生",
+      "虾",
+      "蟹"
+    ],
+    "excludeTasteTags": [
+      "辣",
+      "微辣"
+    ],
+    "healthGoal": "减脂",
+    "date": "2026-11-09"
+  },
+  "steps": 2,
+  "elapsedMs": 15,
+  "usage": {
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  },
+  "events": [
+    {
+      "ts": "2026-11-09T02:37:14.602Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "run.start",
+      "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+      "known": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂",
+        "date": "2026-11-09"
+      },
+      "maxSteps": 6,
+      "totalDeadlineMs": 20000,
+      "mode": "mock",
+      "model": "mock-confirm-timeout",
+      "toolCount": 5
+    },
+    {
+      "ts": "2026-11-09T02:37:14.604Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "model.call",
+      "step": 1,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "read_menu_file",
+        "stats_dishes",
+        "recommend_candidates"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-confirm-timeout"
+    },
+    {
+      "ts": "2026-11-09T02:37:14.606Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "tool.result",
+      "step": 1,
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt"
+      },
+      "message": null,
+      "latencyMs": 1,
+      "resultSummary": {
+        "dishCount": 12,
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元",
+        "dishes": [
+          "香煎鸡胸饭",
+          "宫保鸡丁",
+          "清炒时蔬",
+          "番茄鸡蛋面",
+          "水煮鱼",
+          "麻辣香锅"
+        ]
+      }
+    },
+    {
+      "ts": "2026-11-09T02:37:14.608Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "tool.result",
+      "step": 1,
+      "tool": "stats_dishes",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "message": null,
+      "latencyMs": 1,
+      "resultSummary": {
+        "total": 12,
+        "matched": 6,
+        "budgetMax": 12,
+        "unknownInfo": 1,
+        "stdout": "符合条件 6 道，均价 8.17 元（最低 5，最高 12）",
+        "prices": {
+          "avg": 8.17,
+          "min": 5,
+          "max": 12,
+          "median": 8
+        }
+      }
+    },
+    {
+      "ts": "2026-11-09T02:37:14.611Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "tool.result",
+      "step": 1,
+      "tool": "recommend_candidates",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂",
+        "topN": 3
+      },
+      "message": null,
+      "latencyMs": 1,
+      "resultSummary": {
+        "topN": 3,
+        "stdout": "皮蛋瘦肉粥(6元,0.95分)、清炒时蔬(5元,0.87分)、蒜蓉西兰花(7元,0.82分)",
+        "candidates": [
+          "皮蛋瘦肉粥(6元)",
+          "清炒时蔬(5元)",
+          "蒜蓉西兰花(7元)"
+        ]
+      }
+    },
+    {
+      "ts": "2026-11-09T02:37:14.612Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "model.call",
+      "step": 2,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "write_meal_record"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-confirm-timeout"
+    },
+    {
+      "ts": "2026-11-09T02:37:14.614Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "confirm",
+      "tool": "write_meal_record",
+      "decision": "timeout",
+      "waitedMs": 15000,
+      "displayText": "【需要人工确认】工具 write_meal_record\n操作：写入 2026-11-09 就餐记录：皮蛋瘦肉粥、清炒时蔬、蒜蓉西兰花\n影响：会向 data/lab6/meal-records.jsonl 追加 1 条记录；同一日期 + 同一组菜品重复执行会被识别为重复，不会重复写入。\n请确认：同意后执行；拒绝或 15 秒内无响应则不执行。",
+      "atMs": 13,
+      "error": null
+    },
+    {
+      "ts": "2026-11-09T02:37:14.615Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "tool.result",
+      "step": 2,
+      "tool": "write_meal_record",
+      "ok": false,
+      "status": "DENIED",
+      "code": "CONFIRM_TIMEOUT",
+      "argsSummary": {
+        "date": "2026-11-09",
+        "dishes": [
+          "皮蛋瘦肉粥",
+          "清炒时蔬",
+          "蒜蓉西兰花"
+        ],
+        "note": "预算 12 元，避开辛辣与花生/虾蟹"
+      },
+      "message": "人工确认未通过（timeout），工具未执行；磁盘数据未改动",
+      "latencyMs": 0,
+      "resultSummary": null,
+      "denied": true
+    },
+    {
+      "ts": "2026-11-09T02:37:14.616Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "stop",
+      "reason": "CONFIRM_DENIED",
+      "step": 2,
+      "elapsedMs": 15,
+      "note": "用户拒绝或确认超时，写操作未执行，任务终止"
+    },
+    {
+      "ts": "2026-11-09T02:37:14.616Z",
+      "taskId": "T6-confirm-timeout-20261109-103714",
+      "event": "run.end",
+      "status": "CONFIRM_DENIED",
+      "steps": 2,
+      "elapsedMs": 15,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "finalText": null,
+      "confirmations": [
+        {
+          "tool": "write_meal_record",
+          "decision": "timeout",
+          "waitedMs": 15000,
+          "displayText": "【需要人工确认】工具 write_meal_record\n操作：写入 2026-11-09 就餐记录：皮蛋瘦肉粥、清炒时蔬、蒜蓉西兰花\n影响：会向 data/lab6/meal-records.jsonl 追加 1 条记录；同一日期 + 同一组菜品重复执行会被识别为重复，不会重复写入。\n请确认：同意后执行；拒绝或 15 秒内无响应则不执行。",
+          "atMs": 13,
+          "error": null
+        }
+      ],
+      "checks": []
+    }
+  ],
+  "toolResults": [
+    {
+      "tool": "read_menu_file",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 1,
+      "argsSummary": {
+        "file": "sample-data/menu-sample.txt"
+      },
+      "result": {
+        "file": "sample-data/menu-sample.txt",
+        "dishCount": 12,
+        "parseStatus": "OK",
+        "failedLines": [],
+        "dishes": [
+          {
+            "name": "香煎鸡胸饭",
+            "price": 12,
+            "ingredients": [
+              "鸡胸肉",
+              "米饭",
+              "西兰花"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡",
+              "米饭"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "宫保鸡丁",
+            "price": 11,
+            "ingredients": [
+              "鸡丁",
+              "花生",
+              "黄瓜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含花生"
+            ]
+          },
+          {
+            "name": "清炒时蔬",
+            "price": 5,
+            "ingredients": [
+              "青菜",
+              "蒜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "番茄鸡蛋面",
+            "price": 9,
+            "ingredients": [
+              "番茄",
+              "鸡蛋",
+              "面条"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "酸甜",
+              "面食",
+              "汤面"
+            ],
+            "allergenTags": [
+              "可能含鸡蛋"
+            ]
+          },
+          {
+            "name": "水煮鱼",
+            "price": 15,
+            "ingredients": [
+              "草鱼",
+              "豆芽",
+              "辣椒"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含鱼"
+            ]
+          },
+          {
+            "name": "麻辣香锅",
+            "price": 16,
+            "ingredients": [
+              "虾",
+              "蟹棒",
+              "土豆",
+              "藕片"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣"
+            ],
+            "allergenTags": [
+              "可能含虾",
+              "可能含蟹",
+              "可能含蟹棒"
+            ]
+          },
+          {
+            "name": "香菇滑鸡",
+            "price": 13,
+            "ingredients": [
+              "鸡腿肉",
+              "香菇"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [],
+            "allergenTags": []
+          },
+          {
+            "name": "麻婆豆腐",
+            "price": 8,
+            "ingredients": [
+              "豆腐",
+              "肉末",
+              "花椒"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "辣",
+              "重口"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "特色小炒",
+            "price": null,
+            "ingredients": [
+              "未知"
+            ],
+            "ingredientsKnown": false,
+            "tasteTags": [
+              "微辣"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "皮蛋瘦肉粥",
+            "price": 6,
+            "ingredients": [
+              "皮蛋",
+              "瘦肉",
+              "大米"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡",
+              "面食",
+              "汤面"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "蒜蓉西兰花",
+            "price": 7,
+            "ingredients": [
+              "西兰花",
+              "蒜"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "清淡"
+            ],
+            "allergenTags": []
+          },
+          {
+            "name": "红烧鸡腿",
+            "price": 10,
+            "ingredients": [
+              "鸡腿"
+            ],
+            "ingredientsKnown": true,
+            "tasteTags": [
+              "重口"
+            ],
+            "allergenTags": []
+          }
+        ],
+        "stdout": "菜单 12 道（未识别 0 行）：香煎鸡胸饭（鸡胸肉、米饭、西兰花）12 元；宫保鸡丁（鸡丁、花生、黄瓜）11 元；清炒时蔬（青菜、蒜）5 元；番茄鸡蛋面（番茄、鸡蛋、面条）9 元；水煮鱼（草鱼、豆芽、辣椒）15 元；麻辣香锅（虾、蟹棒、土豆、藕片）16 元；香菇滑鸡（鸡腿肉、香菇）13 元；麻婆豆腐（豆腐、肉末、花椒）8 元；特色小炒（未知）价格未知；皮蛋瘦肉粥（皮蛋、瘦肉、大米）6 元；蒜蓉西兰花（西兰花、蒜）7 元；红烧鸡腿（鸡腿）10 元"
+      }
+    },
+    {
+      "tool": "stats_dishes",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 1,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "result": {
+        "total": 12,
+        "matched": 6,
+        "unknownInfo": 1,
+        "budgetMax": 12,
+        "prices": {
+          "avg": 8.17,
+          "min": 5,
+          "max": 12,
+          "median": 8
+        },
+        "tasteCounts": {
+          "清淡": 4,
+          "米饭": 1,
+          "酸甜": 1,
+          "面食": 2,
+          "汤面": 2,
+          "重口": 1
+        },
+        "excludedByReason": {
+          "口味": 5,
+          "致敏": 2,
+          "超预算": 1,
+          "信息缺失": 1
+        },
+        "stdout": "符合条件 6 道，均价 8.17 元（最低 5，最高 12）"
+      }
+    },
+    {
+      "tool": "recommend_candidates",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 1,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂",
+        "topN": 3
+      },
+      "result": {
+        "topN": 3,
+        "candidates": [
+          {
+            "name": "皮蛋瘦肉粥",
+            "price": 6,
+            "score": 0.95,
+            "reasons": [
+              "清淡少油",
+              "符合减脂目标",
+              "价格 6 元，在预算 12 元内"
+            ]
+          },
+          {
+            "name": "清炒时蔬",
+            "price": 5,
+            "score": 0.87,
+            "reasons": [
+              "清淡少油",
+              "符合减脂目标",
+              "价格 5 元，在预算 12 元内"
+            ]
+          },
+          {
+            "name": "蒜蓉西兰花",
+            "price": 7,
+            "score": 0.82,
+            "reasons": [
+              "清淡少油",
+              "符合减脂目标",
+              "价格 7 元，在预算 12 元内"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "name": "宫保鸡丁",
+            "reasons": [
+              "口味：辣（你要求避开）",
+              "致敏：花生/可能含花生"
+            ]
+          },
+          {
+            "name": "水煮鱼",
+            "reasons": [
+              "口味：辣（你要求避开）"
+            ]
+          },
+          {
+            "name": "麻辣香锅",
+            "reasons": [
+              "口味：辣（你要求避开）",
+              "致敏：虾/蟹棒/可能含虾/可能含蟹/可能含蟹棒"
+            ]
+          },
+          {
+            "name": "香菇滑鸡",
+            "reasons": [
+              "超预算：13 元 > 12 元"
+            ]
+          },
+          {
+            "name": "麻婆豆腐",
+            "reasons": [
+              "口味：辣（你要求避开）"
+            ]
+          },
+          {
+            "name": "特色小炒",
+            "reasons": [
+              "口味：微辣（你要求避开）",
+              "信息缺失：配料/价格未知（程序不猜测）"
+            ]
+          }
+        ],
+        "stdout": "皮蛋瘦肉粥(6元,0.95分)、清炒时蔬(5元,0.87分)、蒜蓉西兰花(7元,0.82分)"
+      }
+    },
+    {
+      "tool": "write_meal_record",
+      "ok": false,
+      "status": "DENIED",
+      "code": "CONFIRM_TIMEOUT",
+      "message": "人工确认未通过（timeout），工具未执行；磁盘数据未改动",
+      "latencyMs": 0,
+      "argsSummary": null,
+      "result": null
+    }
+  ],
+  "confirmations": [
+    {
+      "tool": "write_meal_record",
+      "decision": "timeout",
+      "waitedMs": 15000,
+      "displayText": "【需要人工确认】工具 write_meal_record\n操作：写入 2026-11-09 就餐记录：皮蛋瘦肉粥、清炒时蔬、蒜蓉西兰花\n影响：会向 data/lab6/meal-records.jsonl 追加 1 条记录；同一日期 + 同一组菜品重复执行会被识别为重复，不会重复写入。\n请确认：同意后执行；拒绝或 15 秒内无响应则不执行。",
+      "atMs": 13,
+      "error": null
+    }
+  ],
+  "checks": [],
+  "finalText": null
+}

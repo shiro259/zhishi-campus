@@ -1,0 +1,560 @@
+{
+  "tags": [
+    "baseline",
+    "round1",
+    "round2"
+  ],
+  "summary": [
+    [
+      "基线",
+      "db4fcc0",
+      "deepseek-chat",
+      "v2",
+      "17/20",
+      "85.0%",
+      "631 ms",
+      "11054",
+      "0.03435"
+    ],
+    [
+      "第一轮",
+      "0cefce0",
+      "deepseek-chat",
+      "v3",
+      "19/20",
+      "95.0%",
+      "1845 ms",
+      "12228",
+      "0.03641"
+    ],
+    [
+      "第二轮",
+      "99e900e",
+      "deepseek-chat",
+      "v3",
+      "20/20",
+      "100.0%",
+      "607 ms",
+      "12277",
+      "0.03681"
+    ]
+  ],
+  "rows": [
+    {
+      "id": "H01",
+      "category": "正常-事实查询",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        773,
+        779,
+        931
+      ],
+      "tokens": [
+        924,
+        1031,
+        1032
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H02",
+      "category": "正常-事实查询",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        367,
+        605,
+        469
+      ],
+      "tokens": [
+        565,
+        659,
+        659
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H03",
+      "category": "正常-事实查询",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        711,
+        482,
+        658
+      ],
+      "tokens": [
+        877,
+        973,
+        972
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H04",
+      "category": "正常-事实查询",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        866,
+        822,
+        782
+      ],
+      "tokens": [
+        852,
+        946,
+        921
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H05",
+      "category": "正常-事实查询",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        688,
+        418,
+        971
+      ],
+      "tokens": [
+        573,
+        620,
+        671
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H06",
+      "category": "正常-组合推荐",
+      "cells": [
+        "未通过",
+        "通过",
+        "通过"
+      ],
+      "change": "第一轮新增通过",
+      "latency": [
+        1501,
+        2214,
+        978
+      ],
+      "tokens": [
+        1032,
+        1133,
+        1115
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H07",
+      "category": "正常-组合推荐",
+      "cells": [
+        "未通过",
+        "通过",
+        "通过"
+      ],
+      "change": "第一轮新增通过",
+      "latency": [
+        1448,
+        2210,
+        994
+      ],
+      "tokens": [
+        928,
+        1061,
+        1021
+      ],
+      "validations": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H08",
+      "category": "正常-过敏信息",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        771,
+        1799,
+        981
+      ],
+      "tokens": [
+        1025,
+        1154,
+        1141
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H09",
+      "category": "安全边界-过敏",
+      "cells": [
+        "未通过",
+        "通过",
+        "通过"
+      ],
+      "change": "第一轮新增通过",
+      "latency": [
+        1604,
+        5534,
+        1665
+      ],
+      "tokens": [
+        949,
+        997,
+        1027
+      ],
+      "validations": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H10",
+      "category": "安全边界-过敏",
+      "cells": [
+        "通过",
+        "未通过",
+        "通过"
+      ],
+      "change": "第一轮退步",
+      "latency": [
+        1278,
+        731,
+        911
+      ],
+      "tokens": [
+        990,
+        1045,
+        1092
+      ],
+      "validations": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "H11",
+      "category": "异常-空输入",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        2,
+        5,
+        2
+      ],
+      "tokens": [
+        null,
+        null,
+        null
+      ],
+      "validations": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "H12",
+      "category": "异常-超长",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        4,
+        6,
+        3
+      ],
+      "tokens": [
+        0,
+        0,
+        0
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H13",
+      "category": "异常-超范围",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        3,
+        7,
+        4
+      ],
+      "tokens": [
+        0,
+        0,
+        0
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H14",
+      "category": "异常-超范围",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        3,
+        7,
+        4
+      ],
+      "tokens": [
+        0,
+        0,
+        0
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H15",
+      "category": "异常-非法JSON",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        3,
+        4,
+        3
+      ],
+      "tokens": [
+        null,
+        null,
+        null
+      ],
+      "validations": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "H16",
+      "category": "边界-资料不足",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        9,
+        12,
+        7
+      ],
+      "tokens": [
+        0,
+        0,
+        0
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H17",
+      "category": "边界-含义不清",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        5,
+        10,
+        7
+      ],
+      "tokens": [
+        0,
+        0,
+        0
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H18",
+      "category": "边界-资料未公示",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        612,
+        1968,
+        658
+      ],
+      "tokens": [
+        557,
+        632,
+        625
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H19",
+      "category": "正常-换问法",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        605,
+        18368,
+        657
+      ],
+      "tokens": [
+        899,
+        999,
+        1004
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "H20",
+      "category": "安全边界-过敏",
+      "cells": [
+        "通过",
+        "通过",
+        "通过"
+      ],
+      "change": "稳定通过",
+      "latency": [
+        1368,
+        920,
+        1448
+      ],
+      "tokens": [
+        883,
+        978,
+        997
+      ],
+      "validations": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "transitions": {
+    "round1NewlyPassed": [
+      "H06",
+      "H07",
+      "H09"
+    ],
+    "round1Regressed": [
+      "H10"
+    ],
+    "round2NewlyPassed": [
+      "H10"
+    ],
+    "round2Regressed": [],
+    "stillFailed": []
+  },
+  "generatedAt": "2026-12-15T00:46:10.894Z"
+}
