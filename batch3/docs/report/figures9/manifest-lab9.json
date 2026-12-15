@@ -1,0 +1,86 @@
+{
+  "lab": 9,
+  "generatedAt": "2026-12-15T08:49:54",
+  "figures": [
+    {
+      "id": "fig9-1",
+      "kind": "diagram",
+      "source": "docs/evidence/lab9/baseline|round1|round2/summary.json、docs/evidence/lab9/stability-baseline|final/summary.json",
+      "caption": "评测与两轮迭代流程：20 条测试集、真实服务调用、自动检查、基线/第一轮/第二轮与回归/稳定性。",
+      "file": "fig9-1-评测与迭代流程.png",
+      "bytes": 155735,
+      "sha256": "77f863577fc6e58a04bf697d04c0e7ba2d841a81375c6a51546794803359e3d7",
+      "width": 1040,
+      "height": 560
+    },
+    {
+      "id": "fig9-2",
+      "kind": "screenshot",
+      "source": "docs/evidence/lab9/screenshots/baseline.json（基线 Commit db4fcc0，真实模型）",
+      "caption": "基线问一问页：H06 把麻辣的麻婆豆腐列为“不吃辣”的可选推荐。",
+      "file": "fig9-2-基线-问一问-H06-crop.png",
+      "bytes": 267212,
+      "sha256": "86d44698c0c76b2c48e07f4650559e994b507aa0b74a84a145fc5cb513d45da5",
+      "width": 880,
+      "height": 1730,
+      "rawFile": {
+        "file": "fig9-2-基线-问一问-H06.png",
+        "bytes": 533781,
+        "sha256": "7a2d71cbfbf7ad5c5a5143a83e58df0b45d9f9894e0f3bf80209ef28f6068250",
+        "width": 880,
+        "height": 4366
+      }
+    },
+    {
+      "id": "fig9-3",
+      "kind": "chart",
+      "source": "docs/evidence/lab9/compare.json",
+      "caption": "基线—第一轮—第二轮逐用例通过/未通过与变化归类。",
+      "file": "fig9-3-三版本逐用例对比.png",
+      "bytes": 130456,
+      "sha256": "5b0838fc57ef7a2061b26d318e411517922d803a40920c0d89a0cf5999ed6403",
+      "width": 1040,
+      "height": 640
+    },
+    {
+      "id": "fig9-4",
+      "kind": "chart",
+      "source": "docs/evidence/lab9/baseline|round1|round2/summary.json",
+      "caption": "三个版本的通过率、平均耗时（含失败与超时）与第一轮 H19 长尾说明。",
+      "file": "fig9-4-通过率与耗时.png",
+      "bytes": 73953,
+      "sha256": "cf4d0a19ff8ff9b5421c865f05ad321f914d00d2a612def7c41b17b54ddc25df",
+      "width": 1040,
+      "height": 520
+    },
+    {
+      "id": "fig9-5",
+      "kind": "screenshot",
+      "source": "docs/evidence/lab9/screenshots/final.json（真实模型 deepseek，headless Edge）",
+      "caption": "最终版问一问页：H06 回答遵守“不吃辣”，不把麻婆豆腐列为推荐，引用核对通过。",
+      "file": "fig9-5-最终版-问一问-H06-crop.png",
+      "bytes": 254687,
+      "sha256": "6d2b2937b6e78894972814b06d219c14b8a5b5c99cdb7872ccde50b6d4616a0b",
+      "width": 880,
+      "height": 1700,
+      "rawFile": {
+        "file": "fig9-5-最终版-问一问-H06.png",
+        "bytes": 520639,
+        "sha256": "d8041283504432c3c9ef438338419e5e64d9f57f430e78416d2d74a830d2e951",
+        "width": 880,
+        "height": 4318
+      }
+    },
+    {
+      "id": "fig9-6",
+      "kind": "chart",
+      "source": "docs/evidence/lab9/stability-baseline|final/results.jsonl",
+      "caption": "H01/H06/H09/H10 在基线与最终版各重复运行 3 次的通过情况。",
+      "file": "fig9-6-稳定性重复.png",
+      "bytes": 67988,
+      "sha256": "da3ac11edac5d4716b7ddf943d3661db26311c2297685861b86eba202b53368b",
+      "width": 1040,
+      "height": 550
+    }
+  ]
+}
