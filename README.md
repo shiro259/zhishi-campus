@@ -79,3 +79,22 @@ node lab9/compare.mjs
 node --test lab9/validate.test.mjs lab9/retry.test.mjs
 node lab9/eval.mjs --tag=stability-final --repeat=3 --cases=H01,H06,H09,H10
 ```
+
+## 实验10：AI 软件安全风险分析与防护
+
+| 目录 / 文件 | 内容 |
+| --- | --- |
+| `lab10/security.mjs` | 23 条安全用例（入口、提示注入、输出、工具、确认、日志、密钥/配置），含结果保存 |
+| `lab10/fake-model.mjs` | 安全用例的模型替身：XSS 文本、绝对化安全承诺、乱码、慢响应 |
+| `rag/guard.js`、`rag/validate.js` | 入口护栏（含直接注入）、输出结构与安全承诺校验、检索片段注入过滤 |
+| `core/redact.js` | 日志与发给模型的字段统一脱敏（手机号/邮箱/密钥） |
+| `server/index.js` | 类型/大小/资源上限、路径越界检查、安全响应头、统一日志脱敏 |
+| `docs/evidence/lab10/` | 23 条结果与汇总 |
+| `docs/report/figures10/` | 图10-1—图10-4（数据流/信任边界、结果矩阵、真实页面截图） |
+
+```bash
+node lab10/security.mjs                 # 23/23；不联网、不需要 API Key（需要 Edge）
+node --test lab9/validate.test.mjs lab9/retry.test.mjs
+node lab5/test-pipeline.mjs && node lab6/test-harness.mjs && node lab8/e2e.mjs
+python tools/render-figs10.py           # 重新渲染图10-1、图10-2
+```

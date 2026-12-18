@@ -16,6 +16,7 @@ import { createMockModel } from './mock-llm.js';
 import { createRetriever } from '../rag/retriever.js';
 import { createGateway } from '../rag/gateway.js';
 import { createRagService } from '../rag/index.js';
+import { redactSensitive } from '../core/redact.js';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -152,16 +153,17 @@ function degradedAnswer(question, err) {
 
 function appendLine(file, obj) {
   try {
-    fs.appendFileSync(file, `${JSON.stringify(obj)}\n`, 'utf8');
+    // 实验10：所有落盘日志统一先脱敏；调用方不需要逐个字段记得处理。
+    fs.appendFileSync(file, `${JSON.stringify(redactSensitive(obj))}\n`, 'utf8');
   } catch {
     /* 日志失败不影响请求 */
   }
 }
 
 function logEvent(level, event, data = {}) {
-  const entry = { ts: new Date().toISOString(), level, scope: 'server', event, ...data };
+  const entry = redactSensitive({ ts: new Date().toISOString(), level, scope: 'server', event, ...data });
   if (!config.cleanMode) {
-    console.log(`[${entry.ts}] ${level.toUpperCase()} ${event} ${JSON.stringify(data)}`);
+    console.log(`[${entry.ts}] ${level.toUpperCase()} ${event} ${JSON.stringify(entry)}`);
   }
   appendLine(appLogPath, entry);
 }
@@ -271,8 +273,11 @@ function serveStatic(req, res, pathname) {
   }
   if (!rel) return false;
 
-  const target = path.resolve(config.root, rel);
-  if (!target.startsWith(path.resolve(config.root))) {
+  const root = path.resolve(config.root);
+  const target = path.resolve(root, rel);
+  const relToRoot = path.relative(root, target);
+  // 用 path.relative 判断越界，避免 startsWith 把 D:\作业2-evil 当成 D:\作业2 的子目录。
+  if (relToRoot.startsWith('..') || path.isAbsolute(relToRoot)) {
     sendJson(res, 403, { error: { code: 'FORBIDDEN', message: '路径越界' } });
     return true;
   }
@@ -291,6 +296,15 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
   const mock = createMockModel({ mode: 'normal' });
 
   const server = http.createServer(async (req, res) => {
+    // 实验10：统一安全响应头。脚本只允许同源加载，CSS 的内联 style 属性（界面已有）保留。
+    res.setHeader('x-content-type-options', 'nosniff');
+    res.setHeader('x-frame-options', 'DENY');
+    res.setHeader('referrer-policy', 'no-referrer');
+    res.setHeader('permissions-policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader(
+      'content-security-policy',
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+    );
     const url = new URL(req.url, `http://${req.headers.host ?? '127.0.0.1'}`);
     const { pathname } = url;
 
@@ -339,12 +353,22 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
       let task = null;
       try {
         const body = await readJsonBody(req, 16 * 1024);
+        // 实验10：入口校验类型，不把数字/对象/数组隐式转换成问题文本。
+        if (body?.question !== undefined && typeof body.question !== 'string') {
+          return sendJson(res, 400, { error: { code: 'QUESTION_NOT_STRING', message: 'question 必须是字符串' } });
+        }
+        if (body?.taskId !== undefined && typeof body.taskId !== 'string') {
+          return sendJson(res, 400, { error: { code: 'TASK_ID_NOT_STRING', message: 'taskId 必须是字符串' } });
+        }
         const question = String(body?.question ?? '').trim();
         const requestedId = String(body?.taskId ?? '').trim();
         const taskId = requestedId || newTaskId();
         if (!question) {
           return sendJson(res, 400, { error: { code: 'EMPTY_QUESTION', message: '问题不能为空' }, taskId });
         }
+        // topK 只允许 1—8，防止客户端用极大值放大检索开销；缺省或非法值退回默认 4。
+        const requestedTopK = body?.topK === undefined || body?.topK === null ? Number.NaN : Number(body.topK);
+        const topK = Number.isFinite(requestedTopK) ? Math.min(8, Math.max(1, Math.trunc(requestedTopK))) : 4;
         // 重复提交：同一个任务编号已在处理中 → 拒绝，避免同一任务被跑两遍
         const existing = TASKS.get(taskId);
         if (existing && existing.state === 'processing') {
@@ -368,7 +392,7 @@ export function createServer({ startedAt = new Date().toISOString() } = {}) {
         });
 
         const { rag } = getRag();
-        const resData = await rag.ask({ question, topK: Number(body?.topK ?? 4) || 4, signal: task.controller.signal });
+        const resData = await rag.ask({ question, topK, signal: task.controller.signal });
         // 迟到结果：任务已被取消，结果丢弃，不写响应也不覆盖状态
         if (task.state === 'cancelled' || res.writableEnded) {
           taskLog(task, 'task.late_result_dropped', { answerChars: resData.answer.length });

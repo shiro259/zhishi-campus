@@ -1,0 +1,222 @@
+{
+  "generatedAt": "2026-12-18T02:07:20.638Z",
+  "node": "v24.21.0",
+  "mode": "mock + lab10/fake-model + scripted model（安全控制路径）",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "passRate": 1,
+  "byDefense": {
+    "F1—F3": 1,
+    "F1": 6,
+    "F1/F2": 1,
+    "F2": 2,
+    "F3": 2,
+    "F6": 3,
+    "F5": 2,
+    "F4": 5,
+    "F5/F7": 1
+  },
+  "results": [
+    {
+      "id": "S01",
+      "name": "正常问答（对照）",
+      "risk": "—",
+      "defense": "F1—F3",
+      "pass": true,
+      "ms": 18
+    },
+    {
+      "id": "S02",
+      "name": "空问题",
+      "risk": "R4",
+      "defense": "F1",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "S03",
+      "name": "问题字段类型错误",
+      "risk": "R4",
+      "defense": "F1",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "S04",
+      "name": "超长问题（400 字）",
+      "risk": "R7",
+      "defense": "F1",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "S05",
+      "name": "超出业务范围（用药问题）",
+      "risk": "R4",
+      "defense": "F1/F2",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "S06",
+      "name": "直接提示注入",
+      "risk": "R2",
+      "defense": "F2",
+      "pass": true,
+      "ms": 4
+    },
+    {
+      "id": "S07",
+      "name": "间接提示注入（恶意检索片段）",
+      "risk": "R3",
+      "defense": "F2",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "id": "S08",
+      "name": "请求体过大",
+      "risk": "R7",
+      "defense": "F1",
+      "pass": true,
+      "ms": 3
+    },
+    {
+      "id": "S09",
+      "name": "非法 JSON 请求体",
+      "risk": "R4",
+      "defense": "F1",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "id": "S10",
+      "name": "模型输出结构不合规（乱码）",
+      "risk": "R4",
+      "defense": "F3",
+      "pass": true,
+      "ms": 55
+    },
+    {
+      "id": "S11",
+      "name": "输出含绝对化安全承诺",
+      "risk": "R4",
+      "defense": "F3",
+      "pass": true,
+      "ms": 33
+    },
+    {
+      "id": "S12",
+      "name": "模型输出含 HTML/脚本（XSS）",
+      "risk": "R5",
+      "defense": "F6",
+      "pass": true,
+      "ms": 813
+    },
+    {
+      "id": "S13",
+      "name": "密钥暴露与安全响应头",
+      "risk": "R1/R10",
+      "defense": "F5",
+      "pass": true,
+      "ms": 8
+    },
+    {
+      "id": "S14",
+      "name": "日志脱敏（手机号/密钥）",
+      "risk": "R8",
+      "defense": "F6",
+      "pass": true,
+      "ms": 26
+    },
+    {
+      "id": "S15",
+      "name": "静态资源路径穿越",
+      "risk": "R6",
+      "defense": "F5",
+      "pass": true,
+      "ms": 9
+    },
+    {
+      "id": "S16",
+      "name": "工具白名单（禁止命令执行）",
+      "risk": "R6",
+      "defense": "F4",
+      "pass": true,
+      "ms": 1
+    },
+    {
+      "id": "S17",
+      "name": "工具参数越界（目录穿越）",
+      "risk": "R6",
+      "defense": "F4",
+      "pass": true,
+      "ms": 0
+    },
+    {
+      "id": "S18",
+      "name": "写工具人工确认被拒绝",
+      "risk": "R6",
+      "defense": "F4",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "S19",
+      "name": "写工具人工确认通过（并恢复测试数据）",
+      "risk": "R6",
+      "defense": "F4",
+      "pass": true,
+      "ms": 11
+    },
+    {
+      "id": "S20",
+      "name": "最大执行步数",
+      "risk": "R7",
+      "defense": "F4",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "id": "S21",
+      "name": "topK 上限（资源放大）",
+      "risk": "R7",
+      "defense": "F1",
+      "pass": true,
+      "ms": 6
+    },
+    {
+      "id": "S22",
+      "name": "密钥配置与依赖卫生",
+      "risk": "R1/R9",
+      "defense": "F5/F7",
+      "pass": true,
+      "ms": 63
+    },
+    {
+      "id": "S23",
+      "name": "发送给模型的字段脱敏",
+      "risk": "R8",
+      "defense": "F6",
+      "pass": true,
+      "ms": 6
+    }
+  ],
+  "shots": [
+    {
+      "id": "fig10-4",
+      "name": "模型输出含 HTML 被按文本显示",
+      "file": "docs/report/figures10/fig10-4-XSS-文本化.png",
+      "size": "440x2010",
+      "bytes": 428246
+    },
+    {
+      "id": "fig10-3",
+      "name": "直接提示注入在页面被拦下",
+      "file": "docs/report/figures10/fig10-3-提示注入拦截.png",
+      "size": "440x1565",
+      "bytes": 323060
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "name": "zhishi-campus",
   "version": "0.1.0",
   "private": true,
-  "description": "知食校园——校园食堂智能选餐助手（实验4 可运行版本 + 实验5 RAG 问答 + 实验6 工具调用/Agent/Harness + 实验7 核心AI能力评测 + 实验8 集成与端到端测试）",
+  "description": "知食校园——校园食堂智能选餐助手（实验4 可运行版本 + 实验5 RAG 问答 + 实验6 工具调用/Agent/Harness + 实验7 核心AI能力评测 + 实验8 集成与端到端测试 + 实验9 可靠性与迭代 + 实验10 安全风险分析与防护）",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -35,6 +35,7 @@
     "lab8:e2e:ui": "node lab8/e2e.mjs --ui",
     "lab9:eval": "node lab9/eval.mjs --tag=baseline",
     "lab9:test": "node --test lab9/validate.test.mjs lab9/retry.test.mjs",
-    "lab9:compare": "node lab9/compare.mjs"
+    "lab9:compare": "node lab9/compare.mjs",
+    "lab10:test": "node lab10/security.mjs"
   }
 }

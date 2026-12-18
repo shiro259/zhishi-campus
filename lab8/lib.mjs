@@ -50,7 +50,7 @@ export async function waitHttp(url, { timeoutMs = 15000, intervalMs = 150 } = {}
 }
 
 /** 起一个真实的 server/index.js 进程（不 mock 服务器本身，只换模型模式与日志目录） */
-export async function startApp({ port, mode = 'mock', baseUrl = null, timeoutMs = null, logDir }) {
+export async function startApp({ port, mode = 'mock', baseUrl = null, timeoutMs = null, logDir, env: extraEnv = {} }) {
   const env = {
     PORT: String(port),
     HOST: '127.0.0.1',
@@ -60,6 +60,7 @@ export async function startApp({ port, mode = 'mock', baseUrl = null, timeoutMs 
   };
   if (baseUrl) env.ZS_LLM_BASE_URL = baseUrl;
   if (timeoutMs) env.ZS_LLM_TIMEOUT_MS = String(timeoutMs);
+  Object.assign(env, extraEnv);
   const child = startProcess(`app:${port}`, ['server/index.js'], { env });
   await waitHttp(`http://127.0.0.1:${port}/api/health`);
   return { child, port, base: `http://127.0.0.1:${port}` };

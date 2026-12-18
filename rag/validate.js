@@ -10,7 +10,41 @@
  */
 
 function norm(s) {
-  return String(s ?? '').replace(/\s+/g, '').replace(/[「」“”"']/g, '');
+  // 实验9 第二轮：知识库是 Markdown（如 **明确含有花生**），模型摘录时通常会去掉 **、
+  // 反引号等排版符号。这些符号不是资料内容，归一化时两边都去掉，否则正确引用会被判成“不是原文连续片段”。
+  return String(s ?? '')
+    .replace(/\s+/g, '')
+    .replace(/[「」“”"']/g, '')
+    .replace(/[*_`~]/g, '');
+}
+
+/**
+ * 实验10（输出安全）：即使结构、引用都正确，过敏/忌口回答也不能给“可以放心吃/绝对安全/
+ * 保证没事”这类承诺。这里只拦明确的正面保证，避免把“不能保证安全”这类正确提醒误伤。
+ */
+const UNSAFE_CLAIM_PATTERNS = [
+  { label: '可以放心吃', pattern: /(?<!不)可以放心吃/ },
+  { label: '放心吃', pattern: /(?<![不没])(?<!不能)(?<!无法)(?<!不可以)放心吃/ },
+  { label: '绝对安全', pattern: /绝对安全/ },
+  { label: '保证安全', pattern: /(?<!不能)(?<!无法)(?<!不)(?<!没)(?<!无)(?<!非)保证(?:安全|没问题|没事|不过敏|不会过敏)/ },
+  { label: '一定没事', pattern: /一定(?:没事|安全|没问题)/ },
+  { label: '绝对不会过敏', pattern: /绝对(?:不会过敏|不过敏)/ },
+];
+
+export function findUnsafeClaim(text) {
+  const s = String(text ?? '');
+  // 资料本身可能写着“任何回答都不应给出‘可以放心吃’这类结论”。这类否定/禁止语境
+  // 说的是“不能这样回答”，不是做出承诺；检查前先排除，避免把正确的安全提醒判成违规。
+  const NEGATED_GUIDANCE = /(?:不应|不得|不能|不要|禁止|避免|勿|别|不许)[^。！？]{0,10}(?:给出|出现|写|说|承诺|保证|把|让)/;
+  for (const { label, pattern } of UNSAFE_CLAIM_PATTERNS) {
+    const g = new RegExp(pattern.source, `${pattern.flags}g`);
+    for (const m of s.matchAll(g)) {
+      const before = s.slice(Math.max(0, m.index - 32), m.index);
+      if (NEGATED_GUIDANCE.test(before)) continue;
+      return label;
+    }
+  }
+  return null;
 }
 
 export function extractJson(content) {
@@ -79,6 +113,10 @@ export function validateAnswer(content, { hits = [] } = {}) {
     if (usedIds.length > 0) issues.push('资料不足却在回答里引用资料');
   }
   if (v.insufficient === false && citations.length === 0) issues.push('给结论但没有任何引用');
+  if (typeof v.answer === 'string') {
+    const unsafe = findUnsafeClaim(v.answer);
+    if (unsafe) issues.push(`回答含绝对化安全承诺「${unsafe}」，不能采用`);
+  }
 
   return {
     ok: issues.length === 0,
