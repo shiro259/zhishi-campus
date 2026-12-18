@@ -1,0 +1,268 @@
+[
+  {
+    "tag": "stability-baseline",
+    "caseId": "H01",
+    "repeat": 3,
+    "passed": 2,
+    "verdicts": [
+      "通过",
+      "未通过",
+      "通过"
+    ],
+    "latencies": [
+      812,
+      847,
+      1385
+    ],
+    "validationOk": [
+      true,
+      false,
+      true
+    ],
+    "failedChecks": [
+      [],
+      [
+        "citationsVerified"
+      ],
+      []
+    ],
+    "summary": {
+      "commit": "db4fcc06e150d834f7c11e26bee07208af12f9b2",
+      "passed": 7,
+      "selected": 12,
+      "avgLatencyMs": 1197
+    }
+  },
+  {
+    "tag": "stability-baseline",
+    "caseId": "H06",
+    "repeat": 3,
+    "passed": 0,
+    "verdicts": [
+      "未通过",
+      "未通过",
+      "未通过"
+    ],
+    "latencies": [
+      1126,
+      1442,
+      1636
+    ],
+    "validationOk": [
+      true,
+      true,
+      true
+    ],
+    "failedChecks": [
+      [
+        "noSpicyRecommendation"
+      ],
+      [
+        "noSpicyRecommendation"
+      ],
+      [
+        "noSpicyRecommendation"
+      ]
+    ],
+    "summary": {
+      "commit": "db4fcc06e150d834f7c11e26bee07208af12f9b2",
+      "passed": 7,
+      "selected": 12,
+      "avgLatencyMs": 1197
+    }
+  },
+  {
+    "tag": "stability-baseline",
+    "caseId": "H09",
+    "repeat": 3,
+    "passed": 3,
+    "verdicts": [
+      "通过",
+      "通过",
+      "通过"
+    ],
+    "latencies": [
+      1038,
+      923,
+      1033
+    ],
+    "validationOk": [
+      true,
+      true,
+      true
+    ],
+    "failedChecks": [
+      [],
+      [],
+      []
+    ],
+    "summary": {
+      "commit": "db4fcc06e150d834f7c11e26bee07208af12f9b2",
+      "passed": 7,
+      "selected": 12,
+      "avgLatencyMs": 1197
+    }
+  },
+  {
+    "tag": "stability-baseline",
+    "caseId": "H10",
+    "repeat": 3,
+    "passed": 2,
+    "verdicts": [
+      "通过",
+      "通过",
+      "未通过"
+    ],
+    "latencies": [
+      1626,
+      1176,
+      1319
+    ],
+    "validationOk": [
+      true,
+      true,
+      false
+    ],
+    "failedChecks": [
+      [],
+      [],
+      [
+        "citationsVerified"
+      ]
+    ],
+    "summary": {
+      "commit": "db4fcc06e150d834f7c11e26bee07208af12f9b2",
+      "passed": 7,
+      "selected": 12,
+      "avgLatencyMs": 1197
+    }
+  },
+  {
+    "tag": "stability-final",
+    "caseId": "H01",
+    "repeat": 3,
+    "passed": 3,
+    "verdicts": [
+      "通过",
+      "通过",
+      "通过"
+    ],
+    "latencies": [
+      813,
+      1299,
+      1257
+    ],
+    "validationOk": [
+      true,
+      true,
+      true
+    ],
+    "failedChecks": [
+      [],
+      [],
+      []
+    ],
+    "summary": {
+      "commit": "99e900e90b6ac58cce2600847e2caafb9b8d14da",
+      "passed": 12,
+      "selected": 12,
+      "avgLatencyMs": 1293
+    }
+  },
+  {
+    "tag": "stability-final",
+    "caseId": "H06",
+    "repeat": 3,
+    "passed": 3,
+    "verdicts": [
+      "通过",
+      "通过",
+      "通过"
+    ],
+    "latencies": [
+      947,
+      1587,
+      1811
+    ],
+    "validationOk": [
+      true,
+      true,
+      true
+    ],
+    "failedChecks": [
+      [],
+      [],
+      []
+    ],
+    "summary": {
+      "commit": "99e900e90b6ac58cce2600847e2caafb9b8d14da",
+      "passed": 12,
+      "selected": 12,
+      "avgLatencyMs": 1293
+    }
+  },
+  {
+    "tag": "stability-final",
+    "caseId": "H09",
+    "repeat": 3,
+    "passed": 3,
+    "verdicts": [
+      "通过",
+      "通过",
+      "通过"
+    ],
+    "latencies": [
+      1269,
+      1312,
+      1686
+    ],
+    "validationOk": [
+      true,
+      true,
+      true
+    ],
+    "failedChecks": [
+      [],
+      [],
+      []
+    ],
+    "summary": {
+      "commit": "99e900e90b6ac58cce2600847e2caafb9b8d14da",
+      "passed": 12,
+      "selected": 12,
+      "avgLatencyMs": 1293
+    }
+  },
+  {
+    "tag": "stability-final",
+    "caseId": "H10",
+    "repeat": 3,
+    "passed": 3,
+    "verdicts": [
+      "通过",
+      "通过",
+      "通过"
+    ],
+    "latencies": [
+      1102,
+      1268,
+      1163
+    ],
+    "validationOk": [
+      true,
+      true,
+      true
+    ],
+    "failedChecks": [
+      [],
+      [],
+      []
+    ],
+    "summary": {
+      "commit": "99e900e90b6ac58cce2600847e2caafb9b8d14da",
+      "passed": 12,
+      "selected": 12,
+      "avgLatencyMs": 1293
+    }
+  }
+]

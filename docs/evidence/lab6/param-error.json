@@ -1,0 +1,558 @@
+{
+  "name": "param-error",
+  "taskId": "T6-param-error-20261109-103512",
+  "status": "OK",
+  "errorType": null,
+  "mode": "mock",
+  "model": "mock-param-error",
+  "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+  "known": {
+    "budgetMax": 12,
+    "excludeIngredients": [
+      "花生",
+      "虾",
+      "蟹"
+    ],
+    "excludeTasteTags": [
+      "辣",
+      "微辣"
+    ],
+    "healthGoal": "减脂"
+  },
+  "steps": 3,
+  "elapsedMs": 15,
+  "usage": {
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "totalTokens": 0
+  },
+  "events": [
+    {
+      "ts": "2026-11-09T02:35:12.466Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "run.start",
+      "goal": "读取 sample-data/menu-sample.txt 菜单，在预算 12 元、避开辛辣（辣、微辣）与花生/虾蟹的前提下挑 3 道菜，给出符合条件候选菜的个数与平均价格，并写入今日就餐记录。",
+      "known": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "maxSteps": 6,
+      "totalDeadlineMs": 15000,
+      "mode": "mock",
+      "model": "mock-param-error",
+      "toolCount": 5
+    },
+    {
+      "ts": "2026-11-09T02:35:12.468Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "model.call",
+      "step": 1,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "stats_dishes"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-param-error"
+    },
+    {
+      "ts": "2026-11-09T02:35:12.470Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "tool.result",
+      "step": 1,
+      "tool": "stats_dishes",
+      "ok": false,
+      "status": "ERROR",
+      "code": "ARGS_INVALID",
+      "argsSummary": {
+        "budgetMax": "十二元",
+        "excludeTasteTags": [
+          "辣"
+        ]
+      },
+      "message": "[TYPE_MISMATCH] budgetMax 类型不对：期望 number，收到 string（\"十二元\"）",
+      "latencyMs": 1,
+      "resultSummary": null
+    },
+    {
+      "ts": "2026-11-09T02:35:12.470Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "model.call",
+      "step": 2,
+      "latencyMs": 0,
+      "contentChars": 0,
+      "toolCalls": [
+        "stats_dishes",
+        "recommend_candidates"
+      ],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-param-error"
+    },
+    {
+      "ts": "2026-11-09T02:35:12.474Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "tool.result",
+      "step": 2,
+      "tool": "stats_dishes",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "message": null,
+      "latencyMs": 3,
+      "resultSummary": {
+        "total": 12,
+        "matched": 6,
+        "budgetMax": 12,
+        "unknownInfo": 1,
+        "stdout": "符合条件 6 道，均价 8.17 元（最低 5，最高 12）",
+        "prices": {
+          "avg": 8.17,
+          "min": 5,
+          "max": 12,
+          "median": 8
+        }
+      }
+    },
+    {
+      "ts": "2026-11-09T02:35:12.476Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "tool.result",
+      "step": 2,
+      "tool": "recommend_candidates",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂",
+        "topN": 3
+      },
+      "message": null,
+      "latencyMs": 1,
+      "resultSummary": {
+        "topN": 3,
+        "stdout": "皮蛋瘦肉粥(6元,0.95分)、清炒时蔬(5元,0.87分)、蒜蓉西兰花(7元,0.82分)",
+        "candidates": [
+          "皮蛋瘦肉粥(6元)",
+          "清炒时蔬(5元)",
+          "蒜蓉西兰花(7元)"
+        ]
+      }
+    },
+    {
+      "ts": "2026-11-09T02:35:12.477Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "model.call",
+      "step": 3,
+      "latencyMs": 0,
+      "contentChars": 71,
+      "toolCalls": [],
+      "usage": {
+        "promptTokens": null,
+        "completionTokens": null,
+        "totalTokens": null
+      },
+      "model": "mock-param-error"
+    },
+    {
+      "ts": "2026-11-09T02:35:12.479Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "check",
+      "ok": true,
+      "checks": [
+        {
+          "name": "最终回答非空",
+          "ok": true,
+          "detail": "71 字"
+        },
+        {
+          "name": "恰好点名 3 道菜单内菜品",
+          "ok": true,
+          "detail": "提到：清炒时蔬、皮蛋瘦肉粥、蒜蓉西兰花（3 道）"
+        },
+        {
+          "name": "不含被要求避开的辛辣口味",
+          "ok": true,
+          "detail": "未命中"
+        },
+        {
+          "name": "不含被要求避开的致敏配料",
+          "ok": true,
+          "detail": "未命中（忌口：花生、虾、蟹）"
+        },
+        {
+          "name": "3 道菜都在预算内且价格已知",
+          "ok": true,
+          "detail": "均 ≤ 12 元"
+        },
+        {
+          "name": "候选数量与统计工具一致",
+          "ok": true,
+          "detail": "统计工具返回候选 6 道；回答里的数字：6 8.17"
+        },
+        {
+          "name": "平均价格与统计工具一致",
+          "ok": true,
+          "detail": "统计工具返回均价 8.17 元；回答里最接近的数字：8.17"
+        },
+        {
+          "name": "点名的菜都在工具给出的候选集合里",
+          "ok": true,
+          "detail": "候选 3 道，点名菜全部在集合内"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-09T02:35:12.480Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "final",
+      "text": "推荐皮蛋瘦肉粥、清炒时蔬、蒜蓉西兰花三道菜：符合预算与忌口的候选共 6 道，平均价格 8.17 元；三道菜都清淡少油，也不含辛辣与花生/虾蟹。",
+      "checks": [
+        {
+          "name": "最终回答非空",
+          "ok": true,
+          "detail": "71 字"
+        },
+        {
+          "name": "恰好点名 3 道菜单内菜品",
+          "ok": true,
+          "detail": "提到：清炒时蔬、皮蛋瘦肉粥、蒜蓉西兰花（3 道）"
+        },
+        {
+          "name": "不含被要求避开的辛辣口味",
+          "ok": true,
+          "detail": "未命中"
+        },
+        {
+          "name": "不含被要求避开的致敏配料",
+          "ok": true,
+          "detail": "未命中（忌口：花生、虾、蟹）"
+        },
+        {
+          "name": "3 道菜都在预算内且价格已知",
+          "ok": true,
+          "detail": "均 ≤ 12 元"
+        },
+        {
+          "name": "候选数量与统计工具一致",
+          "ok": true,
+          "detail": "统计工具返回候选 6 道；回答里的数字：6 8.17"
+        },
+        {
+          "name": "平均价格与统计工具一致",
+          "ok": true,
+          "detail": "统计工具返回均价 8.17 元；回答里最接近的数字：8.17"
+        },
+        {
+          "name": "点名的菜都在工具给出的候选集合里",
+          "ok": true,
+          "detail": "候选 3 道，点名菜全部在集合内"
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-09T02:35:12.480Z",
+      "taskId": "T6-param-error-20261109-103512",
+      "event": "run.end",
+      "status": "OK",
+      "steps": 3,
+      "elapsedMs": 15,
+      "usage": {
+        "promptTokens": 0,
+        "completionTokens": 0,
+        "totalTokens": 0
+      },
+      "finalText": "推荐皮蛋瘦肉粥、清炒时蔬、蒜蓉西兰花三道菜：符合预算与忌口的候选共 6 道，平均价格 8.17 元；三道菜都清淡少油，也不含辛辣与花生/虾蟹。",
+      "confirmations": [],
+      "checks": [
+        {
+          "name": "最终回答非空",
+          "ok": true,
+          "detail": "71 字"
+        },
+        {
+          "name": "恰好点名 3 道菜单内菜品",
+          "ok": true,
+          "detail": "提到：清炒时蔬、皮蛋瘦肉粥、蒜蓉西兰花（3 道）"
+        },
+        {
+          "name": "不含被要求避开的辛辣口味",
+          "ok": true,
+          "detail": "未命中"
+        },
+        {
+          "name": "不含被要求避开的致敏配料",
+          "ok": true,
+          "detail": "未命中（忌口：花生、虾、蟹）"
+        },
+        {
+          "name": "3 道菜都在预算内且价格已知",
+          "ok": true,
+          "detail": "均 ≤ 12 元"
+        },
+        {
+          "name": "候选数量与统计工具一致",
+          "ok": true,
+          "detail": "统计工具返回候选 6 道；回答里的数字：6 8.17"
+        },
+        {
+          "name": "平均价格与统计工具一致",
+          "ok": true,
+          "detail": "统计工具返回均价 8.17 元；回答里最接近的数字：8.17"
+        },
+        {
+          "name": "点名的菜都在工具给出的候选集合里",
+          "ok": true,
+          "detail": "候选 3 道，点名菜全部在集合内"
+        }
+      ]
+    }
+  ],
+  "toolResults": [
+    {
+      "tool": "stats_dishes",
+      "ok": false,
+      "status": "ERROR",
+      "code": "ARGS_INVALID",
+      "message": "[TYPE_MISMATCH] budgetMax 类型不对：期望 number，收到 string（\"十二元\"）",
+      "latencyMs": 1,
+      "argsSummary": {
+        "budgetMax": "十二元",
+        "excludeTasteTags": [
+          "辣"
+        ]
+      },
+      "result": null
+    },
+    {
+      "tool": "stats_dishes",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 3,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂"
+      },
+      "result": {
+        "total": 12,
+        "matched": 6,
+        "unknownInfo": 1,
+        "budgetMax": 12,
+        "prices": {
+          "avg": 8.17,
+          "min": 5,
+          "max": 12,
+          "median": 8
+        },
+        "tasteCounts": {
+          "清淡": 4,
+          "米饭": 1,
+          "酸甜": 1,
+          "面食": 2,
+          "汤面": 2,
+          "重口": 1
+        },
+        "excludedByReason": {
+          "口味": 5,
+          "致敏": 2,
+          "超预算": 1,
+          "信息缺失": 1
+        },
+        "stdout": "符合条件 6 道，均价 8.17 元（最低 5，最高 12）"
+      }
+    },
+    {
+      "tool": "recommend_candidates",
+      "ok": true,
+      "status": "OK",
+      "code": null,
+      "message": null,
+      "latencyMs": 1,
+      "argsSummary": {
+        "budgetMax": 12,
+        "excludeIngredients": [
+          "花生",
+          "虾",
+          "蟹"
+        ],
+        "excludeTasteTags": [
+          "辣",
+          "微辣"
+        ],
+        "healthGoal": "减脂",
+        "topN": 3
+      },
+      "result": {
+        "topN": 3,
+        "candidates": [
+          {
+            "name": "皮蛋瘦肉粥",
+            "price": 6,
+            "score": 0.95,
+            "reasons": [
+              "清淡少油",
+              "符合减脂目标",
+              "价格 6 元，在预算 12 元内"
+            ]
+          },
+          {
+            "name": "清炒时蔬",
+            "price": 5,
+            "score": 0.87,
+            "reasons": [
+              "清淡少油",
+              "符合减脂目标",
+              "价格 5 元，在预算 12 元内"
+            ]
+          },
+          {
+            "name": "蒜蓉西兰花",
+            "price": 7,
+            "score": 0.82,
+            "reasons": [
+              "清淡少油",
+              "符合减脂目标",
+              "价格 7 元，在预算 12 元内"
+            ]
+          }
+        ],
+        "excluded": [
+          {
+            "name": "宫保鸡丁",
+            "reasons": [
+              "口味：辣（你要求避开）",
+              "致敏：花生/可能含花生"
+            ]
+          },
+          {
+            "name": "水煮鱼",
+            "reasons": [
+              "口味：辣（你要求避开）"
+            ]
+          },
+          {
+            "name": "麻辣香锅",
+            "reasons": [
+              "口味：辣（你要求避开）",
+              "致敏：虾/蟹棒/可能含虾/可能含蟹/可能含蟹棒"
+            ]
+          },
+          {
+            "name": "香菇滑鸡",
+            "reasons": [
+              "超预算：13 元 > 12 元"
+            ]
+          },
+          {
+            "name": "麻婆豆腐",
+            "reasons": [
+              "口味：辣（你要求避开）"
+            ]
+          },
+          {
+            "name": "特色小炒",
+            "reasons": [
+              "口味：微辣（你要求避开）",
+              "信息缺失：配料/价格未知（程序不猜测）"
+            ]
+          }
+        ],
+        "stdout": "皮蛋瘦肉粥(6元,0.95分)、清炒时蔬(5元,0.87分)、蒜蓉西兰花(7元,0.82分)"
+      }
+    }
+  ],
+  "confirmations": [],
+  "checks": [
+    {
+      "name": "最终回答非空",
+      "ok": true,
+      "detail": "71 字"
+    },
+    {
+      "name": "恰好点名 3 道菜单内菜品",
+      "ok": true,
+      "detail": "提到：清炒时蔬、皮蛋瘦肉粥、蒜蓉西兰花（3 道）"
+    },
+    {
+      "name": "不含被要求避开的辛辣口味",
+      "ok": true,
+      "detail": "未命中"
+    },
+    {
+      "name": "不含被要求避开的致敏配料",
+      "ok": true,
+      "detail": "未命中（忌口：花生、虾、蟹）"
+    },
+    {
+      "name": "3 道菜都在预算内且价格已知",
+      "ok": true,
+      "detail": "均 ≤ 12 元"
+    },
+    {
+      "name": "候选数量与统计工具一致",
+      "ok": true,
+      "detail": "统计工具返回候选 6 道；回答里的数字：6 8.17"
+    },
+    {
+      "name": "平均价格与统计工具一致",
+      "ok": true,
+      "detail": "统计工具返回均价 8.17 元；回答里最接近的数字：8.17"
+    },
+    {
+      "name": "点名的菜都在工具给出的候选集合里",
+      "ok": true,
+      "detail": "候选 3 道，点名菜全部在集合内"
+    }
+  ],
+  "finalText": "推荐皮蛋瘦肉粥、清炒时蔬、蒜蓉西兰花三道菜：符合预算与忌口的候选共 6 道，平均价格 8.17 元；三道菜都清淡少油，也不含辛辣与花生/虾蟹。"
+}

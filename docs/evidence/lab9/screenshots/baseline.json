@@ -1,0 +1,25 @@
+{
+  "tag": "baseline",
+  "question": "我预算 12 元、不吃辣、想减脂，帮我挑两三道菜并说说理由。",
+  "expect": "spicy",
+  "out": "docs/report/figures9/fig9-6-基线-问一问-H06.png",
+  "serverRoot": "../.tmp/lab9-wt-baseline",
+  "commit": "db4fcc06e150d834f7c11e26bee07208af12f9b2",
+  "attempts": [
+    {
+      "attempt": 1,
+      "answer": "预算12元内可选一荤一素加主食，或粥类配素菜[S1]。想减脂时蛋白质和蔬菜都要有，主食减到100克左右[S1]。不吃辣可考虑清炒时蔬配香菇滑鸡，或麻婆豆腐配清炒时蔬[S3]；但麻婆豆腐是否含辣资料未说明，建议向窗口确认。香菇滑鸡、红烧鸡腿属价格偏低又不太油的荤菜[S1]。",
+      "spicy": [
+        "麻婆豆腐"
+      ],
+      "validationText": "引用核对通过：编号与原文摘录都能在对应片段里找到。",
+      "ok": true
+    }
+  ],
+  "screenshot": {
+    "width": 440,
+    "height": 2183,
+    "bytes": 533781
+  },
+  "capturedAt": "2026-12-15T00:47:44.230Z"
+}

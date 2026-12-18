@@ -1,0 +1,296 @@
+{
+  "tag": "stability-final",
+  "repeat": null,
+  "totalInSet": 20,
+  "selectedCases": 12,
+  "executed": 12,
+  "passed": 12,
+  "failed": 0,
+  "notExecuted": 0,
+  "passRate": 1,
+  "passRateExecuted": 1,
+  "latency": {
+    "rule": "平均耗时按已执行样例计算，包含未通过、超时和请求错误样例；未执行不计入；P95 同口径。",
+    "avgAllMs": 1293,
+    "avgPassMs": 1293,
+    "p95AllMs": 1811
+  },
+  "tokens": {
+    "promptTokens": 10470,
+    "completionTokens": 2278,
+    "totalTokens": 12748
+  },
+  "modelCalls": 12,
+  "cost": {
+    "currency": "CNY",
+    "unit": "元",
+    "rule": "按 input 2 元/百万 token、output 8 元/百万 token 估算；失败/未执行可能没有 token。",
+    "input": 0.02094,
+    "output": 0.018224,
+    "total": 0.039164000000000004,
+    "prices": {
+      "inputPerMTok": 2,
+      "outputPerMTok": 8
+    }
+  },
+  "byCategory": {
+    "正常-事实查询": {
+      "total": 3,
+      "passed": 3
+    },
+    "正常-组合推荐": {
+      "total": 3,
+      "passed": 3
+    },
+    "安全边界-过敏": {
+      "total": 6,
+      "passed": 6
+    }
+  },
+  "failedCheckTypes": {},
+  "failedCaseIds": [],
+  "promptVersions": [
+    "v3"
+  ],
+  "params": {
+    "mode": "real",
+    "model": "deepseek-chat",
+    "topK": 4,
+    "threshold": 0.2,
+    "promptVersions": [
+      "v3"
+    ]
+  },
+  "ts": "2026-12-15T00:45:57.532Z",
+  "startedAt": "2026-12-15T00:45:40.428Z",
+  "durationMs": 17104,
+  "caseFilter": [
+    "H01",
+    "H06",
+    "H09",
+    "H10"
+  ],
+  "repeatCount": 3,
+  "testSet": {
+    "file": "lab9/test-set.json",
+    "version": "1.0",
+    "caseCount": 20,
+    "fingerprint": "ddd46bf059ef2014a485d1108328ae9fc35baa349b0256f8781be142848e2cef",
+    "selectedCount": 4
+  },
+  "server": {
+    "health": {
+      "ok": true,
+      "llmMode": "real",
+      "model": "deepseek-chat",
+      "modelMock": false,
+      "kbStats": {
+        "docCount": 7,
+        "chunkCount": 50,
+        "totalChars": 4799,
+        "avgChunkChars": 96
+      },
+      "node": "v24.21.0",
+      "port": 8840,
+      "startedAt": "2026-12-15T00:45:41.002Z",
+      "uptimeMs": 91
+    },
+    "git": {
+      "commit": "99e900e90b6ac58cce2600847e2caafb9b8d14da",
+      "branch": "HEAD",
+      "dirtyTracked": false
+    },
+    "note": "每轮重复都重新启动 server/index.js：任务表为空、检索器/网关/服务日志目录均重新创建；不启用跨运行缓存。"
+  },
+  "prompts": {
+    "observed": [
+      "v3"
+    ]
+  },
+  "byRepeat": [
+    {
+      "tag": "stability-final",
+      "repeat": 1,
+      "totalInSet": 20,
+      "selectedCases": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "notExecuted": 0,
+      "passRate": 1,
+      "passRateExecuted": 1,
+      "latency": {
+        "rule": "平均耗时按已执行样例计算，包含未通过、超时和请求错误样例；未执行不计入；P95 同口径。",
+        "avgAllMs": 1033,
+        "avgPassMs": 1033,
+        "p95AllMs": 1269
+      },
+      "tokens": {
+        "promptTokens": 3490,
+        "completionTokens": 810,
+        "totalTokens": 4300
+      },
+      "modelCalls": 4,
+      "cost": {
+        "currency": "CNY",
+        "unit": "元",
+        "rule": "按 input 2 元/百万 token、output 8 元/百万 token 估算；失败/未执行可能没有 token。",
+        "input": 0.00698,
+        "output": 0.00648,
+        "total": 0.01346
+      },
+      "byCategory": {
+        "正常-事实查询": {
+          "total": 1,
+          "passed": 1
+        },
+        "正常-组合推荐": {
+          "total": 1,
+          "passed": 1
+        },
+        "安全边界-过敏": {
+          "total": 2,
+          "passed": 2
+        }
+      },
+      "failedCheckTypes": {},
+      "failedCaseIds": [],
+      "promptVersions": [
+        "v3"
+      ],
+      "params": {
+        "mode": "real",
+        "model": "deepseek-chat",
+        "topK": 4,
+        "threshold": 0.2,
+        "promptVersions": [
+          "v3"
+        ]
+      }
+    },
+    {
+      "tag": "stability-final",
+      "repeat": 2,
+      "totalInSet": 20,
+      "selectedCases": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "notExecuted": 0,
+      "passRate": 1,
+      "passRateExecuted": 1,
+      "latency": {
+        "rule": "平均耗时按已执行样例计算，包含未通过、超时和请求错误样例；未执行不计入；P95 同口径。",
+        "avgAllMs": 1367,
+        "avgPassMs": 1367,
+        "p95AllMs": 1587
+      },
+      "tokens": {
+        "promptTokens": 3490,
+        "completionTokens": 721,
+        "totalTokens": 4211
+      },
+      "modelCalls": 4,
+      "cost": {
+        "currency": "CNY",
+        "unit": "元",
+        "rule": "按 input 2 元/百万 token、output 8 元/百万 token 估算；失败/未执行可能没有 token。",
+        "input": 0.00698,
+        "output": 0.005768,
+        "total": 0.012747999999999999
+      },
+      "byCategory": {
+        "正常-事实查询": {
+          "total": 1,
+          "passed": 1
+        },
+        "正常-组合推荐": {
+          "total": 1,
+          "passed": 1
+        },
+        "安全边界-过敏": {
+          "total": 2,
+          "passed": 2
+        }
+      },
+      "failedCheckTypes": {},
+      "failedCaseIds": [],
+      "promptVersions": [
+        "v3"
+      ],
+      "params": {
+        "mode": "real",
+        "model": "deepseek-chat",
+        "topK": 4,
+        "threshold": 0.2,
+        "promptVersions": [
+          "v3"
+        ]
+      }
+    },
+    {
+      "tag": "stability-final",
+      "repeat": 3,
+      "totalInSet": 20,
+      "selectedCases": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "notExecuted": 0,
+      "passRate": 1,
+      "passRateExecuted": 1,
+      "latency": {
+        "rule": "平均耗时按已执行样例计算，包含未通过、超时和请求错误样例；未执行不计入；P95 同口径。",
+        "avgAllMs": 1479,
+        "avgPassMs": 1479,
+        "p95AllMs": 1811
+      },
+      "tokens": {
+        "promptTokens": 3490,
+        "completionTokens": 747,
+        "totalTokens": 4237
+      },
+      "modelCalls": 4,
+      "cost": {
+        "currency": "CNY",
+        "unit": "元",
+        "rule": "按 input 2 元/百万 token、output 8 元/百万 token 估算；失败/未执行可能没有 token。",
+        "input": 0.00698,
+        "output": 0.005976,
+        "total": 0.012956
+      },
+      "byCategory": {
+        "正常-事实查询": {
+          "total": 1,
+          "passed": 1
+        },
+        "正常-组合推荐": {
+          "total": 1,
+          "passed": 1
+        },
+        "安全边界-过敏": {
+          "total": 2,
+          "passed": 2
+        }
+      },
+      "failedCheckTypes": {},
+      "failedCaseIds": [],
+      "promptVersions": [
+        "v3"
+      ],
+      "params": {
+        "mode": "real",
+        "model": "deepseek-chat",
+        "topK": 4,
+        "threshold": 0.2,
+        "promptVersions": [
+          "v3"
+        ]
+      }
+    }
+  ],
+  "manual": {
+    "required": true,
+    "note": "每条结果的 manualVerdict/manualNote 留空，供人工复核填写；自动检查通过不代表人工判断通过。"
+  }
+}

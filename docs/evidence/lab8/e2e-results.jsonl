@@ -1,0 +1,25 @@
+{"id":"A01","name":"正常问答：返回回答与可核对的引用","kind":"api","pass":true,"ms":12,"detail":"state=success citations=2 4ms"}
+{"id":"A02","name":"空问题：400 且给出明确错误码","kind":"api","pass":true,"ms":3,"detail":"400 EMPTY_QUESTION"}
+{"id":"A03","name":"请求体不是合法 JSON：400 BAD_JSON","kind":"api","pass":true,"ms":1,"detail":"400 BAD_JSON"}
+{"id":"A04","name":"请求体过大：413 PAYLOAD_TOO_LARGE","kind":"api","pass":true,"ms":2,"detail":"413 PAYLOAD_TOO_LARGE"}
+{"id":"A05","name":"资料不足：声明没有资料、不调用模型","kind":"api","pass":true,"ms":5,"detail":"insufficient=true citations=0 tokens=0"}
+{"id":"A06","name":"模型 500：重试后降级为规则摘录（仍给出可用结果）","kind":"api","pass":true,"ms":28,"detail":"state=degraded code=UPSTREAM_ERROR sources=2"}
+{"id":"A07","name":"模型超时：服务端超时后降级，不静默成功","kind":"api","pass":true,"ms":2417,"detail":"state=degraded code=TIMEOUT"}
+{"id":"A08","name":"模型输出不合规：判失败，不把空结果当成功","kind":"api","pass":true,"ms":8,"detail":"state=failed code=OUTPUT_INVALID"}
+{"id":"A09","name":"重复提交：同一任务编号在处理中被拒绝（409）","kind":"api","pass":true,"ms":1211,"detail":"第二次 409 TASK_IN_PROGRESS；第一个任务 success"}
+{"id":"A10","name":"并发两个任务：任务编号与结果不混用","kind":"api","pass":true,"ms":1213,"detail":"A=success B=success 回答不同"}
+{"id":"A11","name":"取消任务：服务端记为 cancelled，且不产生成功结果","kind":"api","pass":true,"ms":760,"detail":"state=cancelled；无 success 记录"}
+{"id":"A12","name":"刷新恢复：按任务编号查询终态","kind":"api","pass":true,"ms":10,"detail":"task=T8-20261130094338-99cm state=success elapsed=2ms"}
+{"id":"A13","name":"重试：换一个任务编号重新执行，前一个任务不受影响","kind":"api","pass":true,"ms":1210,"detail":"新任务 T8-retry-2 success；旧任务仍 success"}
+{"id":"A14","name":"超长问题：程序侧护栏拦下，不发模型请求","kind":"api","pass":true,"ms":2,"detail":"guarded=too_long tokens=0"}
+{"id":"U01","name":"等待态：显示处理中与已等待时间，可取消","kind":"ui","pass":true,"ms":1407,"detail":"处理中 + 已等待 + 取消可用"}
+{"id":"U02","name":"取消：状态变已取消，不显示回答","kind":"ui","pass":true,"ms":114,"detail":"已取消，无结果"}
+{"id":"U03","name":"成功态：回答 + 引用 + “可能不准确”提示","kind":"ui","pass":true,"ms":665,"detail":"引用区可见，提示可见"}
+{"id":"U04","name":"降级态：模型不可用时明确标注规则摘录","kind":"ui","pass":true,"ms":633,"detail":"已降级并标注规则摘录"}
+{"id":"U05","name":"重复提交：处理中再次触发提交不会发起第二个任务","kind":"ui","pass":true,"ms":731,"detail":"提示：上一个问题还在处理中，可以先点\"取消\""}
+{"id":"U06","name":"刷新恢复：进行中刷新后明确提示重新操作","kind":"ui","pass":true,"ms":1365,"detail":"刷新后提示上次任务被中断"}
+{"id":"U07","name":"保存：勾选候选菜 → 确认写入 → 记录页可见","kind":"ui","pass":true,"ms":3127,"detail":"记录页出现刚保存的菜"}
+{"id":"U09","name":"入口：首页可直接进入「问一问」","kind":"ui","pass":true,"ms":1178,"detail":"首页按钮「用一句话问（AI）· 问一问 →」→ /rag"}
+{"id":"U11","name":"转人工：把回答里的菜名带到菜单页并标出要核对","kind":"ui","pass":true,"ms":2678,"detail":"URL ?focus=%E6%B8%85%E7%82%92%E6%97%B6%E8%94%AC%2C%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1，页面标出要核对的菜"}
+{"id":"U10","name":"没有维护菜单时：说清原因并能一键载入","kind":"ui","pass":true,"ms":1901,"detail":"提示原因 → 一键载入 → 出现可选菜品"}
+{"id":"U08","name":"人工接力：回答卡提供“转人工/重新生成/修改问题”","kind":"ui","pass":true,"ms":1132,"detail":"四个入口齐全，转人工跳到 /menu"}
