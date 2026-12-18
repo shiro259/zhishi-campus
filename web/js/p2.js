@@ -9,6 +9,34 @@ const WINDOWS = [
 
 let draft = null;       // 解析结果（可直接编辑）
 let parseInfo = null;   // 解析状态与失败行
+// 从"问一问"转人工带过来的菜名（/menu?focus=清炒时蔬,宫保鸡丁），用于标出要核对的菜
+const FOCUS = (new URLSearchParams(location.search).get('focus') ?? '')
+  .split(',').map((s) => s.trim()).filter(Boolean);
+// 没有维护菜单、拿不到菜名时，至少把问题带过来
+const FROM_Q = new URLSearchParams(location.search).get('q') ?? '';
+
+function renderFocusBar() {
+  if (FOCUS.length === 0 && !FROM_Q) return;
+  const bar = el('section', { class: 'card', id: 'focusCard' }, [
+    el('h2', { text: '从"问一问"带过来的核对任务' }),
+    el('div', { class: 'statusbar warn' }, [
+      el('span', {
+        text: FOCUS.length
+          ? `要核对：${FOCUS.join('、')}。把当天公示贴到下面①并解析，这些菜会在列表里标黄；也可以只核对价格与配料。`
+          : `要核对的问题：「${FROM_Q}」。今天还没维护菜单，先贴当天公示或载入样例文本，再按回答里提到的菜核对价格与配料。`,
+      }),
+    ]),
+    el('button', {
+      class: 'small',
+      text: '载入样例菜单文本',
+      onclick: async () => {
+        $('#rawText').value = await fetchSampleMenuText();
+        toast('已载入样例菜单文本，点"解析为菜品列表"');
+      },
+    }),
+  ]);
+  $('#resultCard').before(bar);
+}
 
 function renderWindows() {
   const sel = $('#windowSel');
@@ -38,6 +66,7 @@ function renderResult() {
   }
 
   const rows = draft.map((d, i) => {
+    const toCheck = FOCUS.includes(d.name);
     const nameInput = el('input', { type: 'text', value: d.name, oninput: (e) => { draft[i].name = e.target.value; } });
     const priceInput = el('input', { type: 'number', min: '0', value: d.price ?? '', placeholder: '价格', oninput: (e) => { draft[i].price = e.target.value === '' ? null : Number(e.target.value); } });
     const ingInput = el('input', {
@@ -49,8 +78,8 @@ function renderResult() {
         draft[i].ingredients = parts.length > 0 ? parts : null;
       },
     });
-    return el('tr', {}, [
-      el('td', {}, [nameInput]),
+    return el('tr', { style: toCheck ? 'background:#FFF8E6' : '' }, [
+      el('td', {}, [nameInput, toCheck ? el('span', { class: 'badge warn', text: '要核对' }) : null]),
       el('td', { style: 'width:72px' }, [priceInput]),
       el('td', {}, [ingInput, d.infoComplete === false || (!d.ingredients || d.ingredients.includes('未知'))
         ? el('div', { class: 'hint', style: 'color:#b7791f', text: '⚠ 配料未知：将按"请现场核对"处理' })
@@ -153,6 +182,7 @@ $('#sampleBtn').addEventListener('click', async () => {
 });
 
 renderWindows();
+renderFocusBar();
 renderResult();
 renderSaved();
 renderTabs('/menu');

@@ -22,7 +22,7 @@ function renderToday() {
         fb ? el('span', { class: fb.result === 'MATCH' ? 'badge' : 'badge warn', text: fb.result === 'MATCH' ? '符合口味' : '不符合口味' }) : null,
       ]),
       el('div', { class: 'kv' }, [el('span', { class: 'k', text: '记录时间' }), el('span', { text: formatTime(r.createdAt) })]),
-      el('div', { class: 'kv' }, [el('span', { class: 'k', text: '来源' }), el('span', { text: r.source === 'recommend' ? '来自推荐' : '手动记录' })]),
+      el('div', { class: 'kv' }, [el('span', { class: 'k', text: '来源' }), el('span', { text: r.source === 'recommend' ? '来自推荐' : r.source === 'rag' ? '来自问一问（AI）' : '手动记录' })]),
       el('div', { class: 'kv' }, [el('span', { class: 'k', text: '忌口确认' }), el('span', { text: r.riskConfirmedAt ? formatTime(r.riskConfirmedAt) : '无需确认' })]),
       el('div', { class: 'row', style: 'margin-top:6px' }, [
         el('button', { class: 'small', text: '修改这条记录', onclick: () => editRecord(r) }),

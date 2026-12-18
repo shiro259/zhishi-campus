@@ -30,9 +30,12 @@ export function createRetriever({ chunks }) {
   if (!Array.isArray(chunks) || chunks.length === 0) {
     throw new Error('检索器需要至少一个知识库片段');
   }
-  const idf = buildIdf(chunks.map((c) => c.text));
-  const docTerms = chunks.map((c) => terms(c.text));
-  const docVectors = chunks.map((c) => embed(c.text, idf));
+  // 实验7 缺陷修复：菜品卡片的正文里没有菜名（菜名只在小节标题上），
+  // 把 section 一起建索引，否则"清炒时蔬多少钱"永远检索不到清炒时蔬那张卡片。
+  const indexText = (c) => `${c.section ?? ''}\n${c.text}`;
+  const idf = buildIdf(chunks.map(indexText));
+  const docTerms = chunks.map((c) => terms(indexText(c)));
+  const docVectors = chunks.map((c) => embed(indexText(c), idf));
   const avgLen = docTerms.reduce((s, t) => s + t.length, 0) / docTerms.length;
   const n = chunks.length;
 
@@ -60,11 +63,15 @@ export function createRetriever({ chunks }) {
 
   /**
    * @param {string} query
-   * @param {{topK?:number, threshold?:number}} opts
+   * @param {{topK?:number, threshold?:number, minContentHits?:number}} opts
+   *   minContentHits：至少命中几个"实词"才算资料相关（实验7 v0.2 起默认 2；
+   *   只要 1 个实词时，"三食堂二楼新上了什么菜"会因为命中"食堂"而被误判为有资料）
    */
-  function search(query, { topK = 4, threshold = DEFAULT_THRESHOLD } = {}) {
+  function search(query, { topK = 4, threshold = DEFAULT_THRESHOLD, minContentHits = 1 } = {}) {
     const queryTerms = terms(query);
-    const gatingTerms = [...new Set(queryTerms.filter((t) => t.length >= 2 && !STOP_TERMS.has(t)))];
+    // 只把"两字实词"当作相关性证据：更长的词与两字词大量重叠（宫保/宫保鸡/保鸡丁…），
+    // 用长词计数会把"命中了 3 个词"算成"命中了同一个意思"，实验7 修订时改成两字词计数。
+    const gatingTerms = [...new Set(queryTerms.filter((t) => t.length === 2 && !STOP_TERMS.has(t)))];
     const qVec = embed(query, idf);
     const scored = chunks.map((chunk, i) => {
       const tf = new Map();
@@ -84,7 +91,7 @@ export function createRetriever({ chunks }) {
     }));
 
     const rankedRaw = withScore
-      .filter((s) => s.bm25 > 0 && s.contentHits.length > 0) // 只命中疑问词/虚词的片段不参与排序
+      .filter((s) => s.bm25 > 0 && s.contentHits.length >= minContentHits) // 命中实词太少的不参与排序
       .sort((a, b) => b.finalScore - a.finalScore);
 
     // 同小节被长度切分成多段且同时命中时，只保留最终分最高的一段（避免上下文里出现重叠重复句）

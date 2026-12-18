@@ -141,6 +141,8 @@ $('#startBtn').addEventListener('click', () => {
   location.href = '/recommend';
 });
 
+$('#askEntryBtn').addEventListener('click', () => { location.href = '/rag'; });
+
 renderAll();
 renderTabs('/');
 console.log('[p1] 本地存储键：', app.store.keys(NS.profile));

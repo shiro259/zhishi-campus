@@ -38,8 +38,14 @@ export function createGateway({
     }
   }
 
-  async function once(messages) {
+  async function once(messages, outerSignal = null) {
     const controller = new AbortController();
+    // 实验8：把调用方的中止信号（用户点"取消"、客户端断开）与自己的超时合并到同一个 controller
+    const onOuterAbort = () => controller.abort();
+    if (outerSignal) {
+      if (outerSignal.aborted) controller.abort();
+      else outerSignal.addEventListener('abort', onOuterAbort, { once: true });
+    }
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const res = await fetch(`${baseUrl.replace(/\/$/, '')}/chat/completions`, {
@@ -75,6 +81,7 @@ export function createGateway({
       };
     } finally {
       clearTimeout(timer);
+      if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
     }
   }
 
@@ -130,7 +137,7 @@ export function createGateway({
     });
   }
 
-  async function chat({ messages, question = '', meta = {} }) {
+  async function chat({ messages, question = '', meta = {}, signal = null }) {
     const startedAt = now();
     const requested = Math.ceil(messages.reduce((s, m) => s + (m.content?.length ?? 0), 0) * 0.65);
     if (mode === 'mock') {
@@ -154,7 +161,7 @@ export function createGateway({
     let lastError = null;
     for (let attempt = 0; attempt <= retries; attempt += 1) {
       try {
-        const result = await once(messages);
+        const result = await once(messages, signal);
         const latencyMs = now() - startedAt;
         const entry = {
           ts: new Date().toISOString(),
@@ -174,8 +181,10 @@ export function createGateway({
       } catch (err) {
         lastError = err;
         const rawCode = typeof err.code === 'string' ? err.code : null;
-        const code = rawCode ?? (err.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR');
-        const retriable = !['UNAUTHORIZED', 'BAD_REQUEST', 'RATE_LIMIT'].includes(code);
+        // 调用方主动取消（不是超时）：不重试，直接以 ABORTED 结束
+        const abortedByCaller = Boolean(signal?.aborted);
+        const code = rawCode ?? (abortedByCaller ? 'ABORTED' : err.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR');
+        const retriable = !['UNAUTHORIZED', 'BAD_REQUEST', 'RATE_LIMIT', 'ABORTED'].includes(code);
         log({
           ts: new Date().toISOString(),
           mode,
@@ -192,7 +201,7 @@ export function createGateway({
     }
     const err = new Error(`模型调用失败：${lastError?.message ?? '未知错误'}`);
     const rawCode = typeof lastError?.code === 'string' ? lastError.code : null;
-    err.code = rawCode ?? (lastError?.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR');
+    err.code = rawCode ?? (signal?.aborted ? 'ABORTED' : lastError?.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK_ERROR');
     throw err;
   }
 

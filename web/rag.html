@@ -19,12 +19,16 @@
         <div class="row wrap" id="examples"></div>
         <div class="row">
           <button id="askBtn" class="block">问一问</button>
+          <button id="cancelBtn" class="block ghost" hidden>取消</button>
         </div>
         <p class="hint" id="modeHint">回答只依据知识库资料，并在末尾标注资料编号；资料不足时会直接说明。</p>
+        <div class="statusbar" id="statusBar" hidden></div>
+        <p class="hint" id="taskMeta" hidden></p>
       </section>
 
       <section class="card" id="answerCard" hidden></section>
       <section class="card" id="sourcesCard" hidden></section>
+      <section class="card" id="saveCard" hidden></section>
     </main>
   </div>
   <script type="module" src="/js/p6.js"></script>

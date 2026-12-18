@@ -107,6 +107,7 @@ export function renderTabs(active) {
     ['/', '首页'],
     ['/menu', '菜单'],
     ['/recommend', '选餐'],
+    ['/rag', '问一问'],
     ['/record', '记录'],
     ['/privacy', '我的数据'],
   ];
