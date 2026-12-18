@@ -3,9 +3,14 @@
 .edge-tmp/
 *.log
 
-# 运行期数据与日志（日志目录保留 .gitkeep，见 data/logs）
+# 实验10：密钥配置不入库（示例文件可以保留）
+.env
+.env.*
+!.env.example
+
+# 运行数据与日志（日志目录保留 .gitkeep，见 data/logs）
 data/logs/*.log
 data/screenshots/
 
-# ���������ݣ�ʵ��ű����ɵĵ�����־������⣩
+# 运行期数据（实验脚本的调用日志，不落库）
 data/
